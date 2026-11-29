@@ -1,0 +1,93 @@
+{
+  "id": "mp-1-tactics",
+  "title": "Common manipulation tactics",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "What manipulation is",
+      "body": "Influence is normal. You persuade people with honest reasons all the time. **Manipulation** is influence that works by going *around* your judgment: exploiting emotions, hiding the real goal, or piling on pressure so you act against your own interests.\n\nThe goal of this lesson is to spot the tactics fast, so you can slow down and decide clearly."
+    },
+    {
+      "heading": "Charm and pressure",
+      "body": "- **Love bombing**: overwhelming attention, flattery and gifts early on. It builds fast attachment and a sense that you owe them.\n- **Foot-in-the-door**: a small request first, then a bigger one. People who agreed to something small were far more likely to agree to something big later (Freedman & Fraser, 1966).\n- **Door-in-the-face**: a huge request you'll refuse, followed by the “smaller” one that was the real target all along (Cialdini et al., 1975).\n- **False urgency and scarcity**: “Only two left.” “Decide now.”\n- **Guilt-tripping**: “After everything I've done for you…”",
+      "figure": {
+        "src": "img/illustrations/manipulation-cycle.svg",
+        "alt": "A repeating loop of three stages: charm (love bombing), pressure (guilt, urgency), doubt (denial, blame).",
+        "caption": "Manipulative relationships often cycle between charm, pressure and doubt."
+      }
+    },
+    {
+      "heading": "Making you doubt yourself",
+      "body": "- **Gaslighting**: denying things you saw or heard (“That never happened, you're imagining it”) until you doubt your own memory.\n- **DARVO**, a term from psychologist Jennifer Freyd: **D**eny, **A**ttack, and **R**everse **V**ictim and **O**ffender. When confronted, the person denies it, attacks your character and claims to be the real victim. Research shows it can lead observers to blame the person who raised the problem (Harsey & Freyd, 2020).\n- **Moving the goalposts**: whatever you do is never quite enough.\n- **Hot and cold**: unpredictable swings between warmth and coldness keep people hooked, like a slot machine."
+    },
+    {
+      "heading": "Your defense kit",
+      "body": "- **Slow down.** Manipulation usually needs speed. “I'll get back to you tomorrow.”\n- **Separate the feeling from the decision.** “I feel guilty” doesn't mean “I owe them.”\n- **Keep notes** on important conversations and events. Records protect you against gaslighting.\n- **Reality-check** with someone you trust who's outside the situation.\n- **Test with a small no.** Respectful people accept a boundary. Manipulators push harder."
+    },
+    {
+      "heading": "Don't become what you're defending against",
+      "body": "Once you learn these names, you'll start seeing them everywhere, including in yourself. Everyone uses a bit of guilt or urgency now and then. What matters is the **pattern**, the **intent**, and whether it's **harming you**.\n\nUse this to protect yourself and the people you care about. Keep your own influence clean: give real reasons, real choices and real time to decide."
+    }
+  ],
+  "takeaways": [
+    "Manipulation works by getting around your judgment, usually with emotion and speed.",
+    "Know the names: love bombing, foot-in-the-door, false urgency, guilt-tripping, gaslighting, DARVO.",
+    "Your best defense is time: slow down, check the facts and see how they handle a “no.”"
+  ],
+  "quiz": [
+    {
+      "type": "scenario",
+      "setup": "Three weeks into dating, she texts all day, calls you her soulmate, buys you expensive gifts and wants to move in together.",
+      "prompt": "What's the healthiest read?",
+      "options": [
+        "Normal romance. Go with it",
+        "A possible love-bombing pattern. Enjoy it, but slow the pace and see how she reacts to a boundary",
+        "She's definitely a sociopath",
+        "Block her immediately"
+      ],
+      "answer": 1,
+      "explain": "Intense, fast attachment is a classic pattern, but it isn't proof. Slowing down is safe either way, and her reaction to it tells you a lot."
+    },
+    {
+      "type": "mc",
+      "prompt": "You remind a friend about money he owes you. He says it never happened, calls you petty, and says he's hurt you'd accuse him. Which tactic is this?",
+      "options": ["Foot-in-the-door", "DARVO", "Door-in-the-face", "Mirroring"],
+      "answer": 1,
+      "explain": "Deny, attack, and reverse victim and offender: the textbook DARVO sequence."
+    },
+    {
+      "type": "scenario",
+      "setup": "A street canvasser asks you to sign a petition. Easy. Then he asks you to sign up for a $50 monthly donation.",
+      "prompt": "Which tactic is that?",
+      "options": ["Foot-in-the-door", "Door-in-the-face", "Gaslighting", "Scarcity"],
+      "answer": 0,
+      "explain": "A small yes first makes a bigger yes more likely. That's foot-in-the-door."
+    },
+    {
+      "type": "mc",
+      "prompt": "What's the single most useful defense against most manipulation?",
+      "options": [
+        "Arguing back harder",
+        "Slowing down and taking time before you decide",
+        "Avoiding people entirely",
+        "Using their tactics back on them"
+      ],
+      "answer": 1,
+      "explain": "Most tactics rely on speed and emotion. Time lets your judgment catch up."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Anyone who ever uses guilt or urgency is a manipulator.",
+      "answer": false,
+      "explain": "Everyone does it sometimes. Look for patterns, intent and harm, not single moments."
+    }
+  ],
+  "sources": [
+    "Freedman, J. L. & Fraser, S. C. (1966). Compliance without pressure: The foot-in-the-door technique. *Journal of Personality and Social Psychology*, 4(2).",
+    "Cialdini, R. B. et al. (1975). Reciprocal concessions procedure for inducing compliance: The door-in-the-face technique. *Journal of Personality and Social Psychology*, 31(2).",
+    "Freyd, J. J. (1997). Violations of power, adaptive blindness, and betrayal trauma theory. *Feminism & Psychology*, 7(1).",
+    "Harsey, S. & Freyd, J. J. (2020). Deny, attack, and reverse victim and offender (DARVO): What is the influence on perceived perpetrator and victim credibility? *Journal of Aggression, Maltreatment & Trauma*, 29(8).",
+    "Sweet, P. L. (2019). The sociology of gaslighting. *American Sociological Review*, 84(5).",
+    "Cialdini, R. B. (2021). *Influence, New and Expanded*. Harper Business."
+  ]
+}

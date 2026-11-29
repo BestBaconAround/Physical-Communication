@@ -1,0 +1,104 @@
+{
+  "id": "ly-2-what-works",
+  "title": "Methods that actually work",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "Stop watching, start asking",
+      "body": "Research-based lie detection focuses on **what people say** and on **how their story holds up** under good questions.\n\nLying is mentally harder than telling the truth. A liar has to invent a story, keep it consistent, watch your reaction and look honest, all at once. Good questions either add to that load or test the story against facts."
+    },
+    {
+      "heading": "1. Ask open questions and let them talk",
+      "body": "Start wide: “Tell me everything about last night, from when you left work.” Then stay quiet and let them fill the space.\n\nPeople telling the truth usually offer rich, **checkable** detail: names, places, times, people who could confirm it. Liars tend to stay vague, especially about things you could check. Researchers built a method around this called the **Verifiability Approach** (Nahari, Vrij and colleagues).\n\nFollow up with: “Who else was there?” and “How could I check that?”"
+    },
+    {
+      "heading": "2. Ask what they didn't prepare for",
+      "body": "Liars rehearse answers to the questions they expect. Unexpected questions are much harder to fake:\n\n- **Space:** “Where did you sit?” “Sketch the layout of the place.”\n- **Time:** “Walk me through it backward, from the end.”\n\nIn experiments, asking people to recall events in **reverse order** made lies easier to spot (Vrij et al., 2008).\n\nKeep it casual and curious, not like an interrogation."
+    },
+    {
+      "heading": "3. Hold back what you know",
+      "body": "Don't lead with your evidence. Let the person tell their full version first, then bring in the facts one at a time.\n\nTruth-tellers' stories naturally fit the evidence. Liars tend to avoid or contradict facts they don't know you have. This is called the **Strategic Use of Evidence** (SUE) technique.",
+      "callout": {
+        "kind": "science",
+        "body": "In one study, interviewers trained in SUE judged lies and truths correctly about 85% of the time, compared with about 56% for untrained interviewers (Hartwig et al., 2006). That was a lab setting, and real life is messier, but it's a huge jump over gut feel."
+      }
+    },
+    {
+      "heading": "4. Check, then decide",
+      "body": "Bring in what you've already learned. Compare against their **baseline**, look for **inconsistencies with facts** rather than with your gut, and always ask: *is there an innocent explanation?*",
+      "callout": {
+        "kind": "caution",
+        "body": "Save these methods for moments that matter: a big purchase, a hire, a serious relationship issue. Don't use them on friends over who ate the last slice. Constant suspicion damages relationships more than small lies do."
+      }
+    }
+  ],
+  "takeaways": [
+    "Lie detection works best through questions and evidence, not by watching bodies.",
+    "Open questions, unexpected questions and requests for checkable details make lies harder to keep up.",
+    "Hold back what you know, let them tell their story, then compare it with the facts."
+  ],
+  "quiz": [
+    {
+      "type": "scenario",
+      "setup": "A contractor tells you he's done dozens of kitchen remodels just like yours.",
+      "prompt": "Which question is most likely to expose an exaggeration?",
+      "options": [
+        "“Are you being honest with me?”",
+        "“Could you give me the addresses of two recent jobs and the owners' numbers?”",
+        "“Look me in the eye and say that again.”",
+        "“You're not lying, right?”"
+      ],
+      "answer": 1,
+      "explain": "Asking for checkable details is the Verifiability Approach. Honest people can usually provide them, and exaggerators tend to get vague."
+    },
+    {
+      "type": "mc",
+      "prompt": "Why does asking someone to tell their story backward help?",
+      "options": [
+        "It confuses everyone equally",
+        "It adds mental load, which is harder for someone who is making the story up",
+        "It forces eye contact",
+        "It's a legal requirement"
+      ],
+      "answer": 1,
+      "explain": "Real memories can be replayed in any order. Made-up stories are rehearsed forward, so reverse order adds extra strain for a liar."
+    },
+    {
+      "type": "scenario",
+      "setup": "You suspect your roommate took your car yesterday. You know the odometer shows 60 extra miles.",
+      "prompt": "What does the Strategic Use of Evidence approach suggest?",
+      "options": [
+        "Lead with “I know you drove 60 miles.”",
+        "Casually ask what he did yesterday, let him tell it fully, then bring up the mileage",
+        "Watch his feet when you ask",
+        "Don't ask, just assume"
+      ],
+      "answer": 1,
+      "explain": "Let him commit to his version first. If his story doesn't fit the 60 miles, you'll see it. If it does, there may be an innocent reason."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "People telling the truth often give more checkable details, like names, places and who can confirm it, than liars do.",
+      "answer": true,
+      "explain": "That's the core idea behind the Verifiability Approach."
+    },
+    {
+      "type": "mc",
+      "prompt": "When is it worth using these techniques?",
+      "options": [
+        "In every conversation",
+        "For important decisions where the truth really matters",
+        "Only with strangers",
+        "Never, it's rude"
+      ],
+      "answer": 1,
+      "explain": "Use them when the stakes justify it. Treating every chat like an interrogation costs you trust and friendships."
+    }
+  ],
+  "sources": [
+    "Vrij, A. et al. (2008). Increasing cognitive load to facilitate lie detection: The benefit of recalling an event in reverse order. *Law and Human Behavior*, 32(3).",
+    "Hartwig, M., Granhag, P. A., Strömwall, L. A. & Kronkvist, O. (2006). Strategic use of evidence during police interviews: When training to detect deception works. *Law and Human Behavior*, 30(5).",
+    "Nahari, G., Vrij, A. & Fisher, R. P. (2014). Exploiting liars' verbal strategies by examining the verifiability of details. *Legal and Criminological Psychology*, 19(2).",
+    "Vrij, A. et al. (2009). Outsmarting the liars: The benefit of asking unanticipated questions. *Law and Human Behavior*, 33(2)."
+  ]
+}

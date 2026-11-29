@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" role="img" aria-label="Bar chart. A coin flip is right 50 percent of the time. The average person judging lies and truths is right 54 percent. People catch only 47 percent of lies but 61 percent of truths.">
+<title>Bar chart. A coin flip is right 50 percent of the time. The average person judging lies and truths is right 54 percent. People catch only 47 percent of lies but 61 percent of truths.</title>
+<rect width="400" height="270" rx="18" fill="#F4EFE7"/>
+<path d="M36,220 H380" stroke="#6B7185" stroke-width="1.5"/>
+<path d="M36,130.0 H380" stroke="#6B7185" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="50" y="130.0" width="62" height="90.0" rx="6" fill="#B8BCC8"/>
+<text x="81.0" y="122.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#1F2A44" text-anchor="middle">50%</text>
+<text x="81.0" y="240" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="middle">Coin</text>
+<text x="81.0" y="255" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="middle">flip</text>
+<rect x="138" y="122.8" width="62" height="97.2" rx="6" fill="#E07A5F"/>
+<text x="169.0" y="114.8" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#1F2A44" text-anchor="middle">54%</text>
+<text x="169.0" y="240" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="middle">Average</text>
+<text x="169.0" y="255" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="middle">person</text>
+<rect x="226" y="135.4" width="62" height="84.6" rx="6" fill="#33425F"/>
+<text x="257.0" y="127.4" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#1F2A44" text-anchor="middle">47%</text>
+<text x="257.0" y="240" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="middle">Spotting</text>
+<text x="257.0" y="255" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="middle">lies</text>
+<rect x="314" y="110.2" width="62" height="109.8" rx="6" fill="#2A9D8F"/>
+<text x="345.0" y="102.2" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#1F2A44" text-anchor="middle">61%</text>
+<text x="345.0" y="240" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="middle">Spotting</text>
+<text x="345.0" y="255" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1F2A44" text-anchor="middle">truths</text>
+</svg>

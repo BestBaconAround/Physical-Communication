@@ -1,0 +1,88 @@
+{
+  "title": "Reading People",
+  "version": 1,
+  "modules": [
+    {
+      "id": "body-language",
+      "title": "Body Language Basics",
+      "tagline": "Baselines, clusters and context: the three rules that make cues mean something.",
+      "description": "How to read posture, gestures and faces without falling for the myths. Start here: every other module builds on these rules.",
+      "icon": "eye",
+      "color": "#D9664A",
+      "lessons": ["bl-1-three-rules", "bl-2-comfort-discomfort"]
+    },
+    {
+      "id": "lying",
+      "title": "Lie Detection: What Works",
+      "tagline": "Why your gut is a coin flip, and the question-based methods that beat it.",
+      "description": "What decades of research say about spotting lies, why body language alone fails, and the interviewing methods that actually improve accuracy.",
+      "icon": "search",
+      "color": "#4A6FB5",
+      "lessons": ["ly-1-coin-flip", "ly-2-what-works"]
+    },
+    {
+      "id": "white-lies",
+      "title": "White Lies",
+      "tagline": "The small lies everyone tells, and when honesty is the kinder move.",
+      "description": "How often people lie, why, and how to be honest and kind at the same time.",
+      "icon": "bubble",
+      "color": "#B7811A",
+      "lessons": ["wl-1-everyday-lies"]
+    },
+    {
+      "id": "interviewing",
+      "title": "Interviewing Like a Pro",
+      "tagline": "What intelligence and law-enforcement research says about getting people to talk.",
+      "description": "Rapport-based interviewing, active listening, the Scharff technique, and a CIA analyst's lesson about your own biases.",
+      "icon": "chat",
+      "color": "#23877B",
+      "lessons": ["iv-1-rapport"]
+    },
+    {
+      "id": "trust",
+      "title": "Earning Trust",
+      "tagline": "The three ingredients people check before they trust you.",
+      "description": "Ability, benevolence and integrity; warmth before competence; and why trust is built in drops and lost in buckets.",
+      "icon": "shield",
+      "color": "#2F86A6",
+      "lessons": ["tr-1-ingredients"]
+    },
+    {
+      "id": "emotion",
+      "title": "Emotion",
+      "tagline": "What emotions are, how to read them, and how to steer your own.",
+      "description": "The parts of an emotion, what faces can and can't tell you, and research-backed ways to manage your own feelings under pressure.",
+      "icon": "heart",
+      "color": "#C2416B",
+      "lessons": ["em-1-what-is-emotion", "em-2-steering"]
+    },
+    {
+      "id": "groups",
+      "title": "Winning a Group Over",
+      "tagline": "How to join a group, be liked, and earn its approval without faking it.",
+      "description": "Reading the shape of a group, joining well, and the habits that make groups warm to you.",
+      "icon": "users",
+      "color": "#8A5A9E",
+      "lessons": ["gr-1-joining"]
+    },
+    {
+      "id": "business",
+      "title": "Body Language in Business",
+      "tagline": "First impressions, mirroring, and the tactics people use on you at the table.",
+      "description": "What helps in meetings and negotiations, which famous claims fall apart, and how to recognize staged body language.",
+      "icon": "briefcase",
+      "color": "#5B6B8C",
+      "lessons": ["bz-1-at-work"]
+    },
+    {
+      "id": "manipulation",
+      "title": "Spotting Manipulators",
+      "tagline": "Recognize manipulation tactics and dark personality traits, and protect yourself.",
+      "description": "The common playbook of manipulation, the Dark Triad, what 'sociopath' really means, and practical defenses.",
+      "icon": "alert",
+      "color": "#B0413E",
+      "lessons": ["mp-1-tactics", "mp-2-dark-personalities"]
+    }
+  ],
+  "photos": []
+}

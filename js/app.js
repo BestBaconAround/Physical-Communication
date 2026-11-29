@@ -1,0 +1,545 @@
+// Reading People — app shell, router and views.
+import { getProgress, isDone, lessonProgress, recordQuiz, onProgress, resetLocal } from "./store.js";
+import * as sync from "./sync.js";
+
+const main = document.getElementById("main");
+const course = { modules: [], lessons: new Map(), photos: [] };
+
+/* ------------------------------------------------------------------ helpers */
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/** Tiny Markdown: paragraphs, - lists, 1. lists, **bold**, *italic*, [link](url). */
+function md(src) {
+  if (!src) return "";
+  const inline = (t) => esc(t)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const blocks = String(src).trim().split(/\n\s*\n/);
+  return blocks.map((b) => {
+    const lines = b.split("\n");
+    if (lines.every((l) => /^\s*-\s+/.test(l))) {
+      return "<ul>" + lines.map((l) => `<li>${inline(l.replace(/^\s*-\s+/, ""))}</li>`).join("") + "</ul>";
+    }
+    if (lines.every((l) => /^\s*\d+\.\s+/.test(l))) {
+      return "<ol>" + lines.map((l) => `<li>${inline(l.replace(/^\s*\d+\.\s+/, ""))}</li>`).join("") + "</ol>";
+    }
+    return `<p>${lines.map(inline).join("<br>")}</p>`;
+  }).join("");
+}
+
+const ICONS = {
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  bubble: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/>',
+  chat: '<path d="M3 5h12v8H8l-4 3v-3H3z"/><path d="M18 9h3v8h-1v3l-4-3h-6v-2"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  heart: '<path d="M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+};
+const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.eye}</svg>`;
+const chev = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const backArrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+
+function toast(msg) {
+  const t = document.querySelector(".toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+function setView(html, title) {
+  main.innerHTML = html;
+  document.title = title ? `${title} · Reading People` : "Reading People";
+  window.scrollTo(0, 0);
+}
+
+const allLessonIds = () => course.modules.flatMap((m) => m.lessons);
+const moduleOf = (lessonId) => course.modules.find((m) => m.lessons.includes(lessonId));
+const moduleDone = (m) => m.lessons.filter(isDone).length;
+
+function nextLessonId() {
+  return allLessonIds().find((id) => !isDone(id)) || null;
+}
+
+function ring(pct) {
+  const r = 48, c = 2 * Math.PI * r;
+  return `<svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+    <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--line)" stroke-width="10"/>
+    <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct / 100)}"/></svg>`;
+}
+
+function figureHtml(f) {
+  if (!f) return "";
+  const credit = f.credit ? `<span class="credit">${f.creditUrl ? `<a href="${esc(f.creditUrl)}" target="_blank" rel="noopener">${esc(f.credit)}</a>` : esc(f.credit)}${f.license ? `, ${esc(f.license)}` : ""}</span>` : "";
+  return `<figure class="figure"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy">${f.caption || credit ? `<figcaption>${esc(f.caption || "")}${credit}</figcaption>` : ""}</figure>`;
+}
+
+/** Click-to-load YouTube embed (privacy-enhanced mode). Always keeps a plain link as fallback. */
+function videoHtml(v) {
+  if (!v || !/^[\w-]{11}$/.test(v.id)) return "";
+  const watch = `https://www.youtube.com/watch?v=${v.id}`;
+  return `<section class="video card" aria-label="Optional video">
+    <p class="eyebrow">Optional video · ${esc(v.duration || "")}</p>
+    <h3>${esc(v.title)}</h3>
+    <p class="small muted">${esc(v.speaker && v.speaker !== v.channel ? v.speaker + " · " : "")}${esc(v.channel)}</p>
+    <button class="video__frame" data-yt="${esc(v.id)}" aria-label="Play video: ${esc(v.title)}">
+      <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+    </button>
+    ${v.note ? `<p class="small" style="margin-top:12px">${esc(v.note)}</p>` : ""}
+    <p class="small" style="margin:0"><a href="${watch}" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </section>`;
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-yt]");
+  if (!btn) return;
+  const id = btn.dataset.yt;
+  const iframe = document.createElement("iframe");
+  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+  iframe.title = btn.getAttribute("aria-label") || "Video";
+  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.className = "video__iframe";
+  btn.replaceWith(iframe);
+});
+
+const CALLOUT_TITLES = { myth: "Myth vs. fact", science: "The science", try: "Try this", caution: "Keep in mind" };
+function calloutHtml(c) {
+  if (!c) return "";
+  return `<div class="callout callout--${esc(c.kind)}"><h4>${esc(c.title || CALLOUT_TITLES[c.kind] || "")}</h4>${md(c.body)}</div>`;
+}
+
+/* ------------------------------------------------------------------ daily refresher */
+
+function dailyRefresher() {
+  const done = allLessonIds().filter(isDone);
+  const pool = (done.length ? done : allLessonIds().slice(0, 2))
+    .flatMap((id) => (course.lessons.get(id)?.takeaways || []).map((t) => ({ t, id })));
+  if (!pool.length) return "";
+  const day = Math.floor(Date.now() / 86400000);
+  const pick = pool[day % pool.length];
+  const lesson = course.lessons.get(pick.id);
+  return `<aside class="refresher" aria-label="Today's refresher">
+    <p class="eyebrow">Today's refresher</p>
+    <p>${esc(pick.t)}</p>
+    <p class="refresher__from">From <a href="#/lesson/${esc(pick.id)}">${esc(lesson.title)}</a></p>
+  </aside>`;
+}
+
+/* ------------------------------------------------------------------ views */
+
+function viewHome() {
+  const ids = allLessonIds();
+  const done = ids.filter(isDone).length;
+  const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+  const next = nextLessonId();
+  const nextLesson = next && course.lessons.get(next);
+  const cta = nextLesson
+    ? `<a class="btn" href="#/lesson/${esc(next)}">${done ? "Continue" : "Start"}: ${esc(nextLesson.title)}</a>`
+    : `<a class="btn btn--ghost" href="#/module/${esc(course.modules[0].id)}">Review any lesson</a>`;
+
+  const modules = course.modules.map((m) => {
+    const d = moduleDone(m), n = m.lessons.length;
+    return `<li><a class="module-card" href="#/module/${esc(m.id)}" style="--mod:${esc(m.color)}">
+      <span class="module-icon">${icon(m.icon)}</span>
+      <span>
+        <h3>${esc(m.title)}</h3>
+        <p>${esc(m.tagline)}</p>
+        <span class="bar"><span style="width:${n ? (d / n) * 100 : 0}%"></span></span>
+        <span class="module-meta"><span>${d}/${n} lessons</span><span>${n * 5} min</span></span>
+      </span></a></li>`;
+  }).join("");
+
+  setView(`
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Your private course</p>
+        <h1>Read people, not myths.</h1>
+        <p class="lede">Five-minute lessons on body language, honesty, trust, emotion and influence, built on what the research actually shows. Each one ends with a quick quiz.</p>
+      </div>
+      <div class="card hero-card">
+        <div class="progress-ring">${ring(pct)}<div class="progress-ring__label"><span>${pct}%<small>${done} of ${ids.length}</small></span></div></div>
+        <div>
+          <p class="eyebrow">${done ? "Keep going" : "Begin here"}</p>
+          ${cta}
+        </div>
+      </div>
+    </section>
+    ${dailyRefresher()}
+    <div class="section-title"><h2>Modules</h2><span class="muted small">v1 · starter lessons</span></div>
+    <ul class="modules">${modules}</ul>
+  `);
+}
+
+function viewModule(id) {
+  const m = course.modules.find((x) => x.id === id);
+  if (!m) return viewNotFound();
+  const items = m.lessons.map((lid, i) => {
+    const l = course.lessons.get(lid);
+    const p = lessonProgress(lid);
+    return `<li><a class="lesson-item ${p?.completedAt ? "is-done" : ""}" href="#/lesson/${esc(lid)}">
+      <span class="lesson-num">${p?.completedAt ? "✓" : i + 1}</span>
+      <span><h3>${esc(l.title)}</h3><p>${l.minutes} min · ${l.quiz.length} quiz questions${p ? ` · best ${p.bestScore}%` : ""}</p></span>
+      ${chev}</a></li>`;
+  }).join("");
+  setView(`
+    <a class="backlink" href="#/">${backArrow} All modules</a>
+    <div class="module-head" style="--mod:${esc(m.color)}">
+      <span class="module-icon">${icon(m.icon)}</span>
+      <div><p class="eyebrow">Module</p><h1 style="margin:0">${esc(m.title)}</h1></div>
+    </div>
+    <p class="lede">${esc(m.description || m.tagline)}</p>
+    <ul class="lesson-list">${items}</ul>
+    <p class="coming-soon">More lessons in this module are planned for later versions.</p>
+  `, m.title);
+}
+
+function viewLesson(id, cardIndex) {
+  const l = course.lessons.get(id);
+  if (!l) return viewNotFound();
+  const m = moduleOf(id);
+  const total = l.cards.length + 1; // +1 for the takeaways screen
+  const i = Math.max(0, Math.min(cardIndex, total - 1));
+  const steps = Array.from({ length: total }, (_, k) => `<span class="${k <= i ? "on" : ""}"></span>`).join("");
+
+  let body;
+  if (i < l.cards.length) {
+    const c = l.cards[i];
+    body = `<article class="lesson-card card">
+      ${i === 0 ? `<p class="eyebrow">${esc(m.title)}</p><h1>${esc(l.title)}</h1>` : ""}
+      ${c.heading ? `<h2>${esc(c.heading)}</h2>` : ""}
+      ${c.figure && c.figureFirst ? figureHtml(c.figure) : ""}
+      <div class="body">${md(c.body)}</div>
+      ${c.figure && !c.figureFirst ? figureHtml(c.figure) : ""}
+      ${calloutHtml(c.callout)}
+    </article>`;
+  } else {
+    body = `<article class="lesson-card card">
+      <p class="eyebrow">Recap</p>
+      <h2>Remember these three things</h2>
+      <ul class="takeaways">${l.takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <p class="muted">Next: a ${l.quiz.length}-question quiz. It takes about a minute.</p>
+    </article>
+    ${videoHtml(l.video)}`;
+  }
+
+  const prev = i > 0 ? `<a class="btn btn--ghost" href="#/lesson/${esc(id)}/${i - 1}">Back</a>` : `<a class="btn btn--ghost" href="#/module/${esc(m.id)}">Exit</a>`;
+  const next = i < total - 1
+    ? `<a class="btn" href="#/lesson/${esc(id)}/${i + 1}">Next</a>`
+    : `<a class="btn" href="#/quiz/${esc(id)}">Start the quiz</a>`;
+
+  setView(`
+    <div class="reader-top">
+      <div class="steps" aria-hidden="true">${steps}</div>
+      <div class="reader-meta"><a href="#/module/${esc(m.id)}">${backArrow.replace('width="18" height="18"', 'width="14" height="14" style="display:inline;vertical-align:-2px"')} ${esc(m.title)}</a><span>${i + 1} / ${total}</span></div>
+    </div>
+    ${body}
+    <nav class="reader-nav" aria-label="Lesson">${prev}${next}</nav>
+  `, l.title);
+}
+
+/* ------------------------------------------------------------------ quiz */
+
+const TYPE_LABEL = { mc: "Multiple choice", scenario: "Scenario", spot: "Spot the cue", truefalse: "True or false" };
+
+function viewQuiz(id) {
+  const l = course.lessons.get(id);
+  if (!l) return viewNotFound();
+  const m = moduleOf(id);
+  const st = { i: 0, correct: 0, answered: false };
+
+  const render = () => {
+    if (st.i >= l.quiz.length) return renderResult();
+    const q = l.quiz[st.i];
+    st.answered = false;
+    const steps = l.quiz.map((_, k) => `<span class="${k < st.i ? "on" : ""}"></span>`).join("");
+    let inner = "";
+    if (q.type === "scenario") inner += `<div class="scenario-box">${md(q.setup)}</div>`;
+    if (q.image && q.type !== "spot") inner += figureHtml(q.image);
+    inner += `<p class="prompt">${esc(q.prompt)}</p>`;
+    if (q.type === "spot") {
+      inner += `<div class="spot" role="button" tabindex="0" aria-label="${esc(q.image.alt)}. Tap the cue.">
+        <img src="${esc(q.image.src)}" alt="${esc(q.image.alt)}"></div>
+        <p class="spot-hint">Tap the picture where you see it.</p>`;
+    } else {
+      const opts = q.type === "truefalse" ? ["True", "False"] : q.options;
+      inner += `<ul class="options">${opts.map((o, k) => `<li><button class="option" data-k="${k}"><span class="key">${String.fromCharCode(65 + k)}</span><span>${esc(o)}</span></button></li>`).join("")}</ul>`;
+    }
+    setView(`
+      <div class="reader-top">
+        <div class="steps" aria-hidden="true">${steps}</div>
+        <div class="reader-meta"><span class="quiz-type">${esc(TYPE_LABEL[q.type] || "Question")}</span><span>Question ${st.i + 1} of ${l.quiz.length}</span></div>
+      </div>
+      <section class="quiz-q card">${inner}<div class="fb-slot"></div></section>
+      <nav class="reader-nav" aria-label="Quiz"><a class="btn btn--ghost" href="#/lesson/${esc(id)}">Lesson</a><button class="btn next-q" disabled>${st.i === l.quiz.length - 1 ? "See result" : "Next question"}</button></nav>
+    `, `Quiz: ${l.title}`);
+
+    main.querySelector(".next-q").addEventListener("click", () => { st.i++; render(); });
+
+    if (q.type === "spot") {
+      const box = main.querySelector(".spot");
+      const handle = (xPct, yPct) => {
+        if (st.answered) return;
+        const h = q.hotspot;
+        const ok = xPct >= h.x && xPct <= h.x + h.w && yPct >= h.y && yPct <= h.y + h.h;
+        const mk = document.createElement("span");
+        mk.className = "spot-marker" + (ok ? " ok" : "");
+        mk.style.left = xPct + "%"; mk.style.top = yPct + "%";
+        box.appendChild(mk);
+        if (!ok) {
+          const z = document.createElement("span");
+          z.className = "spot-zone";
+          Object.assign(z.style, { left: h.x + "%", top: h.y + "%", width: h.w + "%", height: h.h + "%" });
+          box.appendChild(z);
+        }
+        box.classList.add("is-locked");
+        answer(ok, q);
+      };
+      box.addEventListener("click", (e) => {
+        const r = box.getBoundingClientRect();
+        handle(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
+      });
+      box.addEventListener("keydown", (e) => {
+        // Keyboard users: Enter reveals the answer (counts as a miss).
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handle(-1, -1); }
+      });
+    } else {
+      const correctK = q.type === "truefalse" ? (q.answer ? 0 : 1) : q.answer;
+      main.querySelectorAll(".option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (st.answered) return;
+          const k = Number(btn.dataset.k);
+          main.querySelectorAll(".option").forEach((b) => {
+            const bk = Number(b.dataset.k);
+            b.disabled = true;
+            if (bk === correctK) b.classList.add("is-correct");
+            else if (bk === k) b.classList.add("is-wrong");
+            else b.classList.add("is-dim");
+          });
+          answer(k === correctK, q, k);
+        });
+      });
+    }
+  };
+
+  const answer = (ok, q, chosen) => {
+    st.answered = true;
+    if (ok) st.correct++;
+    const why = q.why && chosen != null && q.why[chosen] ? q.why[chosen] : "";
+    const slot = main.querySelector(".fb-slot");
+    slot.innerHTML = `<div class="feedback ${ok ? "ok" : "no"}" role="status">
+      <h4>${ok ? "Correct" : "Not quite"}</h4>${why && !ok ? md(why) : ""}${md(q.explain)}</div>`;
+    const nextBtn = main.querySelector(".next-q");
+    nextBtn.disabled = false;
+    setTimeout(() => slot.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+  };
+
+  const renderResult = () => {
+    const score = Math.round((st.correct / l.quiz.length) * 100);
+    const prevBest = lessonProgress(id)?.bestScore ?? null;
+    recordQuiz(id, score);
+    const nextId = nextLessonId();
+    const verdict = score === 100 ? "Perfect." : score >= 70 ? "Nicely done." : "Good start. A second pass will lock it in.";
+    setView(`
+      <section class="card result">
+        <p class="eyebrow">${esc(l.title)}</p>
+        <div class="score">${score}%</div>
+        <p class="lede">${st.correct} of ${l.quiz.length} correct. ${verdict}</p>
+        ${prevBest != null && score > prevBest ? `<p class="pill pill--done">New best score</p>` : ""}
+        <div class="row">
+          <a class="btn btn--ghost" href="#/quiz/${esc(id)}?again=${Date.now()}">Retake quiz</a>
+          ${nextId ? `<a class="btn" href="#/lesson/${esc(nextId)}">Next lesson</a>` : `<a class="btn" href="#/">Back to course</a>`}
+        </div>
+        <p class="small muted" style="margin-top:16px"><a href="#/module/${esc(m.id)}">Back to ${esc(m.title)}</a></p>
+      </section>
+    `, `Result: ${l.title}`);
+  };
+
+  render();
+}
+
+/* ------------------------------------------------------------------ account */
+
+function viewAccount() {
+  const s = sync.getStatus();
+  const local = Object.keys(getProgress().lessons).length;
+  let inner;
+
+  if (!s.configured) {
+    inner = `<div class="notice">Account sync isn't switched on yet. Your progress is saved in this browser, so it's safe on this device.</div>
+      <p class="small muted">To sync across devices, add the Supabase Project URL and anon key to <code>js/config.js</code>. The setup guide in the repository explains each step.</p>`;
+  } else if (s.session) {
+    inner = `<div class="notice ok">Signed in. Your progress syncs automatically.</div>
+      <dl class="kv"><dt>Email</dt><dd>${esc(s.session.user.email)}</dd>
+      <dt>Last sync</dt><dd>${s.lastSync ? esc(s.lastSync.toLocaleString()) : "Not yet"}</dd></dl>
+      ${s.lastError ? `<div class="notice err">Sync problem: ${esc(s.lastError)}</div>` : ""}
+      <div class="row"><button class="btn btn--ghost btn--sm" data-act="sync">Sync now</button><button class="btn btn--quiet btn--sm" data-act="signout">Sign out</button></div>`;
+  } else {
+    inner = `<p>Sign in with your email to keep your progress in sync between your phone and computer. No password: we email you a sign-in link.</p>
+      ${s.lastError ? `<div class="notice err">${esc(s.lastError)}</div>` : ""}
+      <form class="form" data-form="email">
+        <div class="field"><label for="email">Email</label>
+        <input class="input" id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"></div>
+        <button class="btn btn--block" type="submit">Email me a sign-in link</button>
+      </form>
+      <form class="form" data-form="code" hidden>
+        <div class="notice ok">Check your inbox. Tap the link in the email on this device, or type the 6-digit code if the email shows one.</div>
+        <div class="field"><label for="code">6-digit code (optional)</label>
+        <input class="input" id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></div>
+        <button class="btn btn--block" type="submit">Sign in with code</button>
+      </form>`;
+  }
+
+  setView(`
+    <a class="backlink" href="#/">${backArrow} Course</a>
+    <h1>Account</h1>
+    <section class="card stack">${inner}</section>
+    <section class="card stack" style="margin-top:16px">
+      <h3>On this device</h3>
+      <p class="muted small" style="margin:0">${local} lesson${local === 1 ? "" : "s"} with saved progress.</p>
+      <div class="row"><button class="btn btn--quiet btn--sm" data-act="reset">Reset progress on this device</button></div>
+    </section>
+    <section class="card stack" style="margin-top:16px">
+      <h3>Use it like an app</h3>
+      <p class="muted small" style="margin:0">On iPhone, open this site in Safari, tap Share, then <strong>Add to Home Screen</strong>. It opens full-screen like an app.</p>
+    </section>
+  `, "Account");
+
+  let pendingEmail = "";
+  main.querySelector('[data-form="email"]')?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector("button");
+    pendingEmail = e.target.email.value.trim();
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      await sync.sendMagicLink(pendingEmail);
+      e.target.hidden = true;
+      main.querySelector('[data-form="code"]').hidden = false;
+    } catch (err) {
+      toast(err.message || "Could not send the email");
+      btn.disabled = false; btn.textContent = "Email me a sign-in link";
+    }
+  });
+  main.querySelector('[data-form="code"]')?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const code = e.target.code.value.trim();
+    if (!/^\d{6}$/.test(code)) return toast("Enter the 6-digit code from the email");
+    try { await sync.verifyCode(pendingEmail, code); toast("Signed in"); viewAccount(); }
+    catch (err) { toast(err.message || "That code didn't work"); }
+  });
+  main.querySelector('[data-act="sync"]')?.addEventListener("click", async () => { await sync.syncNow(); toast("Synced"); viewAccount(); });
+  main.querySelector('[data-act="signout"]')?.addEventListener("click", async () => { await sync.signOut(); toast("Signed out"); viewAccount(); });
+  main.querySelector('[data-act="reset"]')?.addEventListener("click", () => {
+    const btn = main.querySelector('[data-act="reset"]');
+    if (btn.dataset.armed) { resetLocal(); toast("Progress on this device was reset"); viewAccount(); return; }
+    btn.dataset.armed = "1";
+    btn.textContent = "Tap again to confirm reset";
+  });
+}
+
+/* ------------------------------------------------------------------ credits */
+
+function viewCredits() {
+  const sources = [];
+  for (const id of allLessonIds()) {
+    const l = course.lessons.get(id);
+    for (const s of l.sources || []) if (!sources.includes(s)) sources.push(s);
+  }
+  const videos = allLessonIds().map((id) => course.lessons.get(id).video).filter(Boolean);
+  const photos = course.photos.length
+    ? `<ul class="credits-list">${course.photos.map((p) => `<li>${esc(p.description)}: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.author)}</a>, ${esc(p.license)}</li>`).join("")}</ul>`
+    : `<p class="muted">No photos are used yet. Every photo added later is listed here with its author and license.</p>`;
+  setView(`
+    <a class="backlink" href="#/">${backArrow} Course</a>
+    <h1>Sources &amp; credits</h1>
+    <section class="card stack">
+      <h3>About this course</h3>
+      <p>A private, educational course for one learner. It teaches what research supports, flags popular claims that don't hold up, and covers manipulation so you can recognize it and protect yourself. It is not psychological, medical or legal advice, and it can't diagnose anyone.</p>
+      <h3>Illustrations</h3>
+      <p>All illustrations are original artwork made for this course.</p>
+      <h3>Photos</h3>
+      ${photos}
+      <h3>Videos</h3>
+      <ul class="credits-list">${videos.map((v) => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a>, ${esc(v.speaker && v.speaker !== v.channel ? v.speaker + ", " : "")}${esc(v.channel)}. Embedded from YouTube; rights remain with the creator.</li>`).join("")}</ul>
+      <h3>Research behind the lessons</h3>
+      <ul class="credits-list">${sources.map((s) => `<li>${md(s).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>
+      <h3>Software</h3>
+      <p class="small">Sign-in uses <a href="https://github.com/supabase/supabase-js" target="_blank" rel="noopener">supabase-js</a> (MIT license). Fonts: Fraunces and Inter (SIL Open Font License) via Google Fonts.</p>
+    </section>
+  `, "Sources & credits");
+}
+
+function viewNotFound() {
+  setView(`<section class="card"><h1>Not found</h1><p>That page doesn't exist.</p><a class="btn" href="#/">Back to the course</a></section>`, "Not found");
+}
+
+/* ------------------------------------------------------------------ router */
+
+function route() {
+  if (sync.urlHasAuthResult()) return; // sync.js is finishing an email sign-in
+  const hash = location.hash.replace(/^#\/?/, "");
+  const [path] = hash.split("?");
+  const parts = path.split("/").filter(Boolean);
+  document.querySelectorAll("[data-nav]").forEach((a) => a.removeAttribute("aria-current"));
+  const nav = parts[0] === "account" ? "account" : parts.length === 0 ? "home" : null;
+  if (nav) document.querySelector(`[data-nav="${nav}"]`)?.setAttribute("aria-current", "page");
+
+  switch (parts[0]) {
+    case undefined: return viewHome();
+    case "module": return viewModule(parts[1]);
+    case "lesson": return viewLesson(parts[1], Number(parts[2] || 0));
+    case "quiz": return viewQuiz(parts[1]);
+    case "account": return viewAccount();
+    case "credits": return viewCredits();
+    default: return viewNotFound();
+  }
+}
+
+function updateSyncDot() {
+  const s = sync.getStatus();
+  document.querySelector(".sync-dot")?.classList.toggle("is-on", Boolean(s.session));
+}
+
+async function boot() {
+  try {
+    const res = await fetch("content/course.json", { cache: "no-cache" });
+    const data = await res.json();
+    course.modules = data.modules;
+    course.photos = data.photos || [];
+    const ids = course.modules.flatMap((m) => m.lessons);
+    const lessons = await Promise.all(ids.map((id) => fetch(`content/lessons/${id}.json`, { cache: "no-cache" }).then((r) => {
+      if (!r.ok) throw new Error(`Missing lesson file: ${id}`);
+      return r.json();
+    })));
+    lessons.forEach((l) => course.lessons.set(l.id, l));
+  } catch (err) {
+    main.innerHTML = `<section class="card"><h1>Couldn't load the course</h1><p>${esc(err.message)}</p><p class="muted small">If you opened index.html directly from your computer, run a local web server instead (see README).</p></section>`;
+    return;
+  }
+
+  sync.onAuth(() => {
+    updateSyncDot();
+    if (location.hash.startsWith("#/account")) viewAccount();
+  });
+  onProgress(() => { if (!location.hash || location.hash === "#/") viewHome(); });
+
+  window.addEventListener("hashchange", route);
+  if (sync.urlHasAuthResult()) {
+    main.innerHTML = `<div class="loading" role="status">Signing you in…</div>`;
+    await sync.initSync();
+    route();
+  } else {
+    route();
+    sync.initSync();
+  }
+}
+
+boot();

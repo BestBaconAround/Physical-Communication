@@ -1,0 +1,115 @@
+{
+  "id": "bz-1-at-work",
+  "title": "Body language at the table",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "First impressions form fast",
+      "body": "People make trustworthiness judgments from a face shown for just a **tenth of a second** (Willis & Todorov, 2006). Students' ratings of teachers from **silent 30-second video clips** predicted the teachers' end-of-term evaluations (Ambady & Rosenthal, 1993).\n\nFast doesn't mean accurate, but first impressions stick. Get the basics right: stand or sit tall but relaxed, face people squarely, keep your hands visible, smile for real when you greet, and hold steady eye contact without staring."
+    },
+    {
+      "heading": "The power-pose myth",
+      "body": "A famous 2010 study claimed that two minutes of a “power pose” raised testosterone and risk-taking. A much larger replication found no effect on hormones or behavior (Ranehill et al., 2015), and the original lead author, Dana Carney, later said she no longer believes the effects are real.",
+      "callout": {
+        "kind": "myth",
+        "body": "**Myth:** Standing like Superman before a meeting changes your hormones.\n\n**Fact:** It doesn't. Some studies find people *feel* slightly more powerful afterward, but preparation and practice do far more for performance."
+      }
+    },
+    {
+      "heading": "Mirroring",
+      "body": "When rapport is good, people naturally copy each other's postures and gestures. This is the **chameleon effect** (Chartrand & Bargh, 1999), and being mirrored tends to increase liking. In negotiation experiments, people told to subtly mirror the other side reached more deals (Maddux et al., 2008).\n\nBut obvious copying feels creepy and can backfire. Focus on the rapport, match their pace and energy loosely, and let the rest happen on its own.",
+      "figure": {
+        "src": "img/illustrations/mirroring.svg",
+        "alt": "Two men at a meeting table leaning in with the same posture, mirror images of each other.",
+        "caption": "Matching postures often show up when rapport is good."
+      }
+    },
+    {
+      "heading": "Tactics people use on you",
+      "body": "In business, some people use body language and staging on purpose. Learn to recognize the moves:\n\n- **The flinch**: a visible wince at your price, meant to make you lower it.\n- **Strategic silence**: saying nothing after your offer, so you fill the gap with a concession.\n- **Staging**: seating you lower or across a huge desk, putting the sun behind them, keeping you waiting.\n- **Turned-up warmth**: heavy mirroring and flattery right before a big ask.\n- **False deadlines**: “This offer expires today.”"
+    },
+    {
+      "heading": "Your counter-moves",
+      "body": "- **Flinch**: stay calm and restate your number with your reasoning.\n- **Silence**: get comfortable with it. Count to ten in your head.\n- **Pressure**: “If it's a good deal today, it'll be a good deal tomorrow.”\n- **Nerves before the meeting**: take a physiological sigh and tell yourself you're excited.",
+      "callout": {
+        "kind": "try",
+        "body": "In your next negotiation, state your number, then stay completely silent and let the other side speak first."
+      }
+    }
+  ],
+  "takeaways": [
+    "First impressions form in a fraction of a second, so get the basics right: tall, open, warm.",
+    "Power poses don't change your hormones. Preparation does more.",
+    "Know the playbook (the flinch, strategic silence, staging, false deadlines), then pause and hold your ground."
+  ],
+  "quiz": [
+    {
+      "type": "truefalse",
+      "prompt": "Holding a power pose for two minutes reliably raises testosterone.",
+      "answer": false,
+      "explain": "A large replication found no hormone effects, and the original lead author no longer believes in them."
+    },
+    {
+      "type": "scenario",
+      "setup": "You state your price. The buyer winces, sighs, and says nothing.",
+      "prompt": "What's the best response?",
+      "options": [
+        "Drop your price right away",
+        "Recognize the flinch and the silence, stay calm, restate your value and wait",
+        "Get angry",
+        "Walk out"
+      ],
+      "answer": 1,
+      "explain": "The flinch and the silence are pressure tactics. Calmly holding your position shows you're not rattled."
+    },
+    {
+      "type": "mc",
+      "image": {
+        "src": "img/illustrations/mirroring.svg",
+        "alt": "Two men at a meeting table leaning in with the same posture."
+      },
+      "prompt": "What's most likely happening in this meeting?",
+      "options": [
+        "A power struggle",
+        "Mirroring, which often comes with rapport",
+        "They're both lying",
+        "An argument"
+      ],
+      "answer": 1,
+      "explain": "Matching postures often show up naturally when two people are in sync."
+    },
+    {
+      "type": "mc",
+      "prompt": "What's the best way to use mirroring?",
+      "options": [
+        "Copy every gesture immediately",
+        "Focus on rapport, loosely match pace and energy, and let mimicry happen naturally",
+        "Never do it",
+        "Only mirror your boss"
+      ],
+      "answer": 1,
+      "explain": "Subtle mirroring helps, but obvious copying gets noticed and can backfire."
+    },
+    {
+      "type": "scenario",
+      "setup": "A car dealer says, “This price is only good if you sign today.”",
+      "prompt": "What's your best move?",
+      "options": [
+        "Sign right away",
+        "Say you'll decide tomorrow. A real deal will still be there",
+        "Call him a liar and storm out",
+        "Offer more money"
+      ],
+      "answer": 1,
+      "explain": "False urgency is meant to stop you thinking. Taking time takes the pressure away."
+    }
+  ],
+  "sources": [
+    "Willis, J. & Todorov, A. (2006). First impressions: Making up your mind after a 100-ms exposure to a face. *Psychological Science*, 17(7).",
+    "Ambady, N. & Rosenthal, R. (1993). Half a minute: Predicting teacher evaluations from thin slices of nonverbal behavior and physical attractiveness. *Journal of Personality and Social Psychology*, 64(3).",
+    "Ranehill, E. et al. (2015). Assessing the robustness of power posing. *Psychological Science*, 26(5).",
+    "Carney, D. R. (2016). My position on “Power Poses.” Statement, UC Berkeley Haas School of Business.",
+    "Chartrand, T. L. & Bargh, J. A. (1999). The chameleon effect. *Journal of Personality and Social Psychology*, 76(6).",
+    "Maddux, W. W., Mullen, E. & Galinsky, A. D. (2008). Chameleons bake bigger pies and take bigger pieces: Strategic behavioral mimicry facilitates negotiation outcomes. *Journal of Experimental Social Psychology*, 44(2)."
+  ]
+}

@@ -1,0 +1,51 @@
+-- Reading People: progress table for account sync.
+-- Run once in Supabase: SQL Editor > New query > paste all of this > Run.
+-- Safe to run again: it only creates what is missing.
+
+create table if not exists public.progress (
+  user_id      uuid        not null references auth.users (id) on delete cascade,
+  lesson_id    text        not null check (char_length(lesson_id) between 1 and 80),
+  best_score   smallint    not null default 0 check (best_score between 0 and 100),
+  completed_at timestamptz,
+  updated_at   timestamptz not null default now(),
+  primary key (user_id, lesson_id)
+);
+
+-- Row level security: each signed-in person can only see and change their own rows.
+alter table public.progress enable row level security;
+
+drop policy if exists "Read own progress"   on public.progress;
+drop policy if exists "Insert own progress" on public.progress;
+drop policy if exists "Update own progress" on public.progress;
+drop policy if exists "Delete own progress" on public.progress;
+
+create policy "Read own progress" on public.progress
+  for select to authenticated using ((select auth.uid()) = user_id);
+create policy "Insert own progress" on public.progress
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "Update own progress" on public.progress
+  for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "Delete own progress" on public.progress
+  for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- Never lose progress when an older device syncs: keep the best score
+-- and the first completion time.
+create or replace function public.progress_keep_best()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.best_score   := greatest(old.best_score, new.best_score);
+  new.completed_at := least(coalesce(old.completed_at, new.completed_at), coalesce(new.completed_at, old.completed_at));
+  new.updated_at   := greatest(old.updated_at, new.updated_at);
+  return new;
+end;
+$$;
+
+drop trigger if exists progress_keep_best on public.progress;
+create trigger progress_keep_best
+  before update on public.progress
+  for each row execute function public.progress_keep_best();
+
+grant select, insert, update, delete on public.progress to authenticated;

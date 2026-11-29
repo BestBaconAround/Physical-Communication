@@ -1,0 +1,99 @@
+{
+  "id": "wl-1-everyday-lies",
+  "title": "The everyday lies we all tell",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "Everybody does it",
+      "body": "In a classic diary study, college students recorded about **two lies a day** and adults from the community about **one** (DePaulo et al., 1996). Most were small: “I love it!”, “I'm fine,” “Sorry, I already have plans.”\n\nLater research added a twist. Most people tell very few lies, and a **small group of frequent liars** tells a big share of them (Serota, Levine & Boster, 2010)."
+    },
+    {
+      "heading": "Why we tell them",
+      "body": "Most white lies are about feelings:\n\n- **Protecting others**: “Dinner was delicious.”\n- **Smoothing social life**: “Let's grab a beer sometime!”\n- **Protecting our image**: “I've read that book.”\n\nLies told to spare someone's feelings, called **prosocial lies**, can actually make people trust your *kindness* more (Levine & Schweitzer, 2015). But lies that keep coming, or get discovered, damage trust in your *honesty*."
+    },
+    {
+      "heading": "When people want the truth",
+      "body": "Psychologist Emma Levine (2022) found that people see deception as acceptable mainly when the truth would cause **unnecessary harm**, for example when there's nothing the person can do about it.\n\nA simple rule of thumb: **can they act on it?**\n\n- Spinach in their teeth, a typo before they send a résumé, a flaw in a business plan: **tell them**, kindly.\n- A haircut they already got, a gift they've given you: kindness can lead.\n- If they directly ask for honest feedback, give it."
+    },
+    {
+      "heading": "Honest and kind",
+      "body": "Often you don't need to lie at all. Try a **kind truth** instead:\n\n- **Find something true to praise**: “That color looks great on you.”\n- **Focus on what can still change**: “For the next draft, I'd tighten the intro.”\n- **Share a preference, not a verdict**: “I'm more of a short-hair guy, but you pull it off.”",
+      "callout": {
+        "kind": "try",
+        "body": "The next time you're about to say “I love it!”, look for one specific thing you genuinely like and say that instead."
+      }
+    },
+    {
+      "heading": "Spotting other people's white lies",
+      "body": "You can often tell when someone's just being polite: vague praise, a quick change of subject, or a big “Love it!” with no details.\n\nIf you want real feedback, make honesty easy for them. Ask for **specifics**: “What's one thing you'd change?” That gives people permission to be honest without feeling rude.",
+      "callout": {
+        "kind": "caution",
+        "body": "Pushing people to be “brutally honest” usually backfires. Make it safe to tell you the truth and you'll hear more of it."
+      }
+    }
+  ],
+  "takeaways": [
+    "Most people tell small lies often, mostly to protect feelings.",
+    "If someone can act on the truth, they usually want it. Tell them kindly.",
+    "Kind truths often beat white lies: find something true and helpful to say."
+  ],
+  "quiz": [
+    {
+      "type": "mc",
+      "prompt": "In DePaulo's diary study, how often did college students lie?",
+      "options": ["Almost never", "About twice a day", "About 20 times a day", "Only to strangers"],
+      "answer": 1,
+      "explain": "About two lies a day for students and about one for community adults, mostly small and social."
+    },
+    {
+      "type": "scenario",
+      "setup": "Your friend is about to walk into a job interview. He asks how he looks. His tie has a big coffee stain on it.",
+      "prompt": "What's the best response?",
+      "options": [
+        "“You look great!”",
+        "“Quick heads-up: there's a stain on your tie. Take it off, you look sharp without it.”",
+        "Say nothing",
+        "“Honestly, you look terrible.”"
+      ],
+      "answer": 1,
+      "explain": "He can act on it, so he'll want to know. Tell him the truth kindly and give him the fix."
+    },
+    {
+      "type": "scenario",
+      "setup": "Your date shows you a tattoo she got last year and asks if you like it. It isn't your style.",
+      "prompt": "Which is the best kind truth?",
+      "options": [
+        "“That's ugly.”",
+        "“I love it!!!”",
+        "“What's the story behind it? The linework is really detailed.”",
+        "Change the subject"
+      ],
+      "answer": 2,
+      "explain": "She can't change it, so a harsh verdict only hurts. Showing real interest and naming something true you like is honest and kind."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Research suggests that a small group of frequent liars tells a large share of all lies.",
+      "answer": true,
+      "explain": "Serota, Levine and Boster (2010) found most people tell few lies, and a few prolific liars account for many of them."
+    },
+    {
+      "type": "mc",
+      "prompt": "What's the best way to get honest feedback from someone who is being polite?",
+      "options": [
+        "Ask, “Be honest, it's fine?”",
+        "Ask for specifics: “What's one thing you'd change?”",
+        "Watch for micro-expressions",
+        "Insist they be brutally honest"
+      ],
+      "answer": 1,
+      "explain": "A specific question gives them permission to be honest without feeling rude."
+    }
+  ],
+  "sources": [
+    "DePaulo, B. M. et al. (1996). Lying in everyday life. *Journal of Personality and Social Psychology*, 70(5).",
+    "Serota, K. B., Levine, T. R. & Boster, F. J. (2010). The prevalence of lying in America. *Human Communication Research*, 36(1).",
+    "Levine, E. E. & Schweitzer, M. E. (2015). Prosocial lies: When deception breeds trust. *Organizational Behavior and Human Decision Processes*, 126.",
+    "Levine, E. E. (2022). Community standards of deception: Deception is perceived to be ethical when it prevents unnecessary harm. *Journal of Experimental Psychology: General*, 151(2)."
+  ]
+}

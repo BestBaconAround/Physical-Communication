@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Top-down view of a party. Five people stand in a horseshoe with an open gap facing you. Two people stand close together, facing each other. A table sits in the corner.">
+<title>Top-down view of a party. Five people stand in a horseshoe with an open gap facing you. Two people stand close together, facing each other. A table sits in the corner.</title>
+<rect width="400" height="300" rx="18" fill="#F4EFE7"/>
+<rect x="0" y="0" width="400" height="300" rx="18" fill="#E9E3D6"/>
+<path d="M0,0 V300" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M50,0 V300" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M100,0 V300" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M150,0 V300" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M200,0 V300" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M250,0 V300" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M300,0 V300" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M350,0 V300" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M0,0 H400" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M0,50 H400" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M0,100 H400" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M0,150 H400" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M0,200 H400" stroke="#DFD7C7" stroke-width="1.5"/>
+<path d="M0,250 H400" stroke="#DFD7C7" stroke-width="1.5"/>
+<ellipse cx="121.3064249653648" cy="159.0" rx="24" ry="12" fill="#2A9D8F" transform="rotate(60.0 121.3 159.0)"/>
+<circle cx="129.1" cy="154.5" r="5" fill="#F1C9A5"/>
+<circle cx="121.3" cy="159.0" r="11.5" fill="#3B2A20"/>
+<ellipse cx="121.30642496536481" cy="97.0" rx="24" ry="12" fill="#E07A5F" transform="rotate(120.0 121.3 97.0)"/>
+<circle cx="129.1" cy="101.5" r="5" fill="#D9A07A"/>
+<circle cx="121.3" cy="97.0" r="11.5" fill="#1E1B18"/>
+<ellipse cx="175.0" cy="66.0" rx="24" ry="12" fill="#33425F" transform="rotate(180.0 175.0 66.0)"/>
+<circle cx="175.0" cy="75.0" r="5" fill="#A86F4C"/>
+<circle cx="175.0" cy="66.0" r="11.5" fill="#8A5A2B"/>
+<ellipse cx="228.6935750346352" cy="96.99999999999997" rx="24" ry="12" fill="#E9B44C" transform="rotate(240.0 228.7 97.0)"/>
+<circle cx="220.9" cy="101.5" r="5" fill="#7A4B32"/>
+<circle cx="228.7" cy="97.0" r="11.5" fill="#4A3426"/>
+<ellipse cx="228.69357503463522" cy="159.0" rx="24" ry="12" fill="#7A4E7E" transform="rotate(-60.0 228.7 159.0)"/>
+<circle cx="220.9" cy="154.5" r="5" fill="#F1C9A5"/>
+<circle cx="228.7" cy="159.0" r="11.5" fill="#3B2A20"/>
+<ellipse cx="318" cy="236" rx="24" ry="12" fill="#7A4E7E" transform="rotate(90.0 318.0 236.0)"/>
+<circle cx="327.0" cy="236.0" r="5" fill="#D9A07A"/>
+<circle cx="318.0" cy="236.0" r="11.5" fill="#3B2A20"/>
+<ellipse cx="352" cy="236" rx="24" ry="12" fill="#2A9D8F" transform="rotate(270.0 352.0 236.0)"/>
+<circle cx="343.0" cy="236.0" r="5" fill="#7A4B32"/>
+<circle cx="352.0" cy="236.0" r="11.5" fill="#1E1B18"/>
+<circle cx="62" cy="236" r="30" fill="#B98A62"/><circle cx="54" cy="230" r="6" fill="#FFFFFF"/><circle cx="72" cy="242" r="6" fill="#FFFFFF"/>
+<ellipse cx="175" cy="268" rx="24" ry="12" fill="#9AA3B5" transform="rotate(0.0 175.0 268.0)"/>
+<circle cx="175.0" cy="259.0" r="5" fill="#F1C9A5"/>
+<circle cx="175.0" cy="268.0" r="11.5" fill="#8A5A2B"/>
+<text x="210" y="290" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#6B7185" text-anchor="start">you</text>
+</svg>
