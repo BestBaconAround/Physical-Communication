@@ -1,5 +1,5 @@
 // Reading People — app shell, router and views.
-import { getProgress, isDone, lessonProgress, recordQuiz, onProgress, resetLocal } from "./store.js";
+import { getProgress, isDone, lessonProgress, recordQuiz, recordCard, recordQuizStep, lastStartedLesson, onProgress, resetLocal } from "./store.js";
 import * as sync from "./sync.js";
 
 const main = document.getElementById("main");
@@ -140,10 +140,11 @@ function viewHome() {
   const ids = allLessonIds();
   const done = ids.filter(isDone).length;
   const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
-  const next = nextLessonId();
+  const started = lastStartedLesson();
+  const next = (started && course.lessons.has(started) && started) || nextLessonId();
   const nextLesson = next && course.lessons.get(next);
   const cta = nextLesson
-    ? `<a class="btn" href="#/lesson/${esc(next)}">${done ? "Continue" : "Start"}: ${esc(nextLesson.title)}</a>`
+    ? `<a class="btn" href="#/lesson/${esc(next)}">${done || started ? "Continue" : "Start"}: ${esc(nextLesson.title)}</a>`
     : `<a class="btn btn--ghost" href="#/module/${esc(course.modules[0].id)}">Review any lesson</a>`;
 
   const modules = course.modules.map((m) => {
@@ -187,7 +188,7 @@ function viewModule(id) {
     const p = lessonProgress(lid);
     return `<li><a class="lesson-item ${p?.completedAt ? "is-done" : ""}" href="#/lesson/${esc(lid)}">
       <span class="lesson-num">${p?.completedAt ? "✓" : i + 1}</span>
-      <span><h3>${esc(l.title)}</h3><p>${l.minutes} min · ${l.quiz.length} quiz questions${p ? ` · best ${p.bestScore}%` : ""}</p></span>
+      <span><h3>${esc(l.title)}</h3><p>${l.minutes} min · ${l.quiz.length} quiz questions${p?.completedAt ? ` · best ${p.bestScore}%` : p ? " · in progress" : ""}</p></span>
       ${chev}</a></li>`;
   }).join("");
   setView(`
@@ -207,7 +208,11 @@ function viewLesson(id, cardIndex) {
   if (!l) return viewNotFound();
   const m = moduleOf(id);
   const total = l.cards.length + 1; // +1 for the takeaways screen
+  const saved = lessonProgress(id);
+  // No card in the link: resume where you left off (unless the lesson is finished).
+  if (cardIndex == null) cardIndex = saved && !saved.completedAt ? saved.lastCard || 0 : 0;
   const i = Math.max(0, Math.min(cardIndex, total - 1));
+  recordCard(id, i);
   const steps = Array.from({ length: total }, (_, k) => `<span class="${k <= i ? "on" : ""}"></span>`).join("");
 
   let body;
@@ -234,7 +239,7 @@ function viewLesson(id, cardIndex) {
   const prev = i > 0 ? `<a class="btn btn--ghost" href="#/lesson/${esc(id)}/${i - 1}">Back</a>` : `<a class="btn btn--ghost" href="#/module/${esc(m.id)}">Exit</a>`;
   const next = i < total - 1
     ? `<a class="btn" href="#/lesson/${esc(id)}/${i + 1}">Next</a>`
-    : `<a class="btn" href="#/quiz/${esc(id)}">Start the quiz</a>`;
+    : `<a class="btn" href="#/quiz/${esc(id)}">${saved?.quizAt > 0 && saved.quizAt < l.quiz.length ? `Resume the quiz (question ${saved.quizAt + 1})` : "Start the quiz"}</a>`;
 
   setView(`
     <div class="reader-top">
@@ -250,11 +255,19 @@ function viewLesson(id, cardIndex) {
 
 const TYPE_LABEL = { mc: "Multiple choice", scenario: "Scenario", spot: "Spot the cue", truefalse: "True or false" };
 
-function viewQuiz(id) {
+function viewQuiz(id, fresh = false) {
   const l = course.lessons.get(id);
   if (!l) return viewNotFound();
   const m = moduleOf(id);
   const st = { i: 0, correct: 0, answered: false };
+  // Pick up a quiz you left partway through, unless you asked to retake it.
+  const saved = lessonProgress(id);
+  if (fresh) {
+    if (saved?.quizAt) recordQuizStep(id, 0, 0);
+  } else if (saved?.quizAt > 0 && saved.quizAt < l.quiz.length) {
+    st.i = saved.quizAt;
+    st.correct = Math.min(saved.quizCorrect || 0, saved.quizAt);
+  }
 
   const render = () => {
     if (st.i >= l.quiz.length) return renderResult();
@@ -333,6 +346,7 @@ function viewQuiz(id) {
   const answer = (ok, q, chosen) => {
     st.answered = true;
     if (ok) st.correct++;
+    if (st.i + 1 < l.quiz.length) recordQuizStep(id, st.i + 1, st.correct);
     const why = q.why && chosen != null && q.why[chosen] ? q.why[chosen] : "";
     const slot = main.querySelector(".fb-slot");
     slot.innerHTML = `<div class="feedback ${ok ? "ok" : "no"}" role="status">
@@ -495,8 +509,8 @@ function route() {
   switch (parts[0]) {
     case undefined: return viewHome();
     case "module": return viewModule(parts[1]);
-    case "lesson": return viewLesson(parts[1], Number(parts[2] || 0));
-    case "quiz": return viewQuiz(parts[1]);
+    case "lesson": return viewLesson(parts[1], parts[2] == null ? null : Number(parts[2]) || 0);
+    case "quiz": return viewQuiz(parts[1], /(^|[?&])again=/.test(hash.split("?")[1] || ""));
     case "account": return viewAccount();
     case "credits": return viewCredits();
     default: return viewNotFound();

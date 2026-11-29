@@ -108,7 +108,7 @@ export async function syncNow() {
   try {
     const { data, error } = await client
       .from("progress")
-      .select("lesson_id, best_score, completed_at, updated_at");
+      .select("lesson_id, best_score, completed_at, updated_at, last_card, quiz_at, quiz_correct");
     if (error) throw error;
     mergeRemote(data || []);
     await pushLessons(Object.keys(getProgress().lessons));
@@ -131,6 +131,9 @@ async function pushLessons(ids) {
       best_score: all[id].bestScore ?? 0,
       completed_at: all[id].completedAt,
       updated_at: all[id].updatedAt || new Date().toISOString(),
+      last_card: all[id].lastCard ?? 0,
+      quiz_at: all[id].quizAt ?? 0,
+      quiz_correct: all[id].quizCorrect ?? 0,
     }));
   if (!rows.length) return;
   const { error } = await client.from("progress").upsert(rows, { onConflict: "user_id,lesson_id" });
