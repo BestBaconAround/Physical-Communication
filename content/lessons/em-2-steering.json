@@ -1,0 +1,119 @@
+{
+  "id": "em-2-steering",
+  "title": "Steering your emotions",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "You can't switch emotions off, but you can steer them",
+      "body": "Psychologist James Gross describes five points where you can shape an emotion. The earlier you act, the easier it usually is.\n\n1. **Pick the situation**: skip the party where your ex will be.\n2. **Change the situation**: move a hard talk from text to in person.\n3. **Shift your attention**: focus on the task, not the crowd.\n4. **Rethink what it means**: this is called reappraisal.\n5. **Adjust your response**: breathe, and pause before you reply.",
+      "figure": {
+        "src": "img/illustrations/emotion-steps.svg",
+        "alt": "Five steps in order: pick the situation, change the situation, shift your attention, rethink what it means, adjust your response.",
+        "caption": "Gross's process model of emotion regulation."
+      }
+    },
+    {
+      "heading": "Rethinking beats bottling up",
+      "body": "**Reappraisal** means changing how you interpret a situation. People who use it more tend to have better wellbeing and relationships than people who mainly **suppress**, meaning they keep a straight face while boiling inside (Gross & John, 2003).\n\nExample: “He's late because he doesn't respect me” becomes “He might be stuck in traffic. I'll ask.”",
+      "callout": {
+        "kind": "science",
+        "body": "Suppression costs other people too. In one study, when people hid their emotions during a conversation, their partners' blood pressure went up (Butler et al., 2003)."
+      }
+    },
+    {
+      "heading": "Name it to tame it",
+      "body": "Putting a feeling into words, called **affect labeling**, reduced activity in the amygdala, the brain's alarm center, in a brain-imaging study (Lieberman et al., 2007).\n\nBe specific. “Irritated and a little embarrassed” works better than “bad.”"
+    },
+    {
+      "heading": "Turn nerves into excitement",
+      "body": "Anxiety and excitement feel almost the same in the body: racing heart, fast breathing, energy. Telling yourself to “calm down” is hard because it means going from high energy to low.\n\nIn experiments, people who said **“I am excited”** before singing, giving a speech or taking a math test performed better than people who tried to calm down (Brooks, 2014). Before a date, a pitch or an interview, treat the pounding heart as your body getting ready."
+    },
+    {
+      "heading": "The physiological sigh",
+      "body": "The fastest body-based reset: take **two inhales through the nose**, the second a short top-up, then a **long, slow exhale through the mouth**.\n\nIn a 2023 Stanford study, five minutes a day of this “cyclic sighing” improved mood and lowered anxiety, and it did more for mood than mindfulness meditation did (Balban et al., 2023).",
+      "callout": {
+        "kind": "try",
+        "body": "Do three physiological sighs right now. Notice how your shoulders feel afterward."
+      }
+    }
+  ],
+  "takeaways": [
+    "You can steer emotions at five points. The earlier you act, the easier it is.",
+    "Reappraisal (“what else could this mean?”) usually works better than suppressing.",
+    "Quick resets: name the feeling, call nerves “excitement,” and take a physiological sigh."
+  ],
+  "video": {
+    "id": "rBdhqBGqiMc",
+    "title": "Reduce Anxiety & Stress with the Physiological Sigh",
+    "channel": "Andrew Huberman",
+    "speaker": "Andrew Huberman",
+    "duration": "short clip",
+    "note": "Huberman is a Stanford neuroscientist and co-led the 2023 breathing study from this lesson."
+  },
+  "quiz": [
+    {
+      "type": "mc",
+      "prompt": "Which of these is reappraisal?",
+      "options": [
+        "Smiling while you're furious inside",
+        "Thinking, “Maybe she hasn't replied because she's busy, not because she's annoyed with me”",
+        "Leaving the room",
+        "Taking deep breaths"
+      ],
+      "answer": 1,
+      "explain": "Reappraisal changes what the situation means to you, which changes the emotion at its source."
+    },
+    {
+      "type": "scenario",
+      "setup": "Ten minutes before a big presentation, your heart is pounding.",
+      "prompt": "What does Brooks's research suggest you tell yourself?",
+      "options": [
+        "“Calm down.”",
+        "“I am excited.”",
+        "Nothing at all",
+        "“I'm going to fail.”"
+      ],
+      "answer": 1,
+      "explain": "Relabeling the arousal as excitement improved performance more than trying to calm down."
+    },
+    {
+      "type": "mc",
+      "prompt": "How do you do a physiological sigh?",
+      "options": [
+        "One deep breath, held for 10 seconds",
+        "Two inhales through the nose, then a long, slow exhale through the mouth",
+        "Quick breaths through the mouth",
+        "Hold your breath until you feel calm"
+      ],
+      "answer": 1,
+      "explain": "Double inhale through the nose, long exhale through the mouth. A few rounds are enough to feel a shift."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Hiding your feelings behind a straight face has no real cost.",
+      "answer": false,
+      "explain": "Suppression is linked to worse wellbeing, and it even raised conversation partners' blood pressure in one study."
+    },
+    {
+      "type": "scenario",
+      "setup": "A certain group chat always gets you worked up right before bed, so you mute it after 9 p.m.",
+      "prompt": "Which strategy is that?",
+      "options": [
+        "Picking or changing the situation",
+        "Reappraisal",
+        "Suppression",
+        "Adjusting your response"
+      ],
+      "answer": 0,
+      "explain": "You're stepping in early, before the emotion even starts, by changing the situation you're in."
+    }
+  ],
+  "sources": [
+    "Gross, J. J. (1998). The emerging field of emotion regulation: An integrative review. *Review of General Psychology*, 2(3).",
+    "Gross, J. J. & John, O. P. (2003). Individual differences in two emotion regulation processes. *Journal of Personality and Social Psychology*, 85(2).",
+    "Butler, E. A. et al. (2003). The social consequences of expressive suppression. *Emotion*, 3(1).",
+    "Lieberman, M. D. et al. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. *Psychological Science*, 18(5).",
+    "Brooks, A. W. (2014). Get excited: Reappraising pre-performance anxiety as excitement. *Journal of Experimental Psychology: General*, 143(3).",
+    "Balban, M. Y. et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. *Cell Reports Medicine*, 4(1)."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "tr-1-ingredients",
+  "title": "The three ingredients of trust",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "What trust actually is",
+      "body": "Trust is a willingness to be **vulnerable** to someone, expecting they won't take advantage of it. Researchers Mayer, Davis and Schoorman (1995) found people judge three things:\n\n- **Ability**: can you actually do what you say?\n- **Benevolence**: do you care about my interests, not just yours?\n- **Integrity**: do you keep your word and stick to principles I respect?\n\nA gap in one drags the others down: a skilled mechanic who's out for himself, or a kind friend giving investment advice he knows nothing about.",
+      "figure": {
+        "src": "img/illustrations/trust-triangle.svg",
+        "alt": "A triangle labelled trust with corners ability, benevolence and integrity.",
+        "caption": "The ABI model of trust."
+      }
+    },
+    {
+      "heading": "Warmth first, then competence",
+      "body": "Social psychologists find we size people up on two dimensions: **warmth** and **competence**. And warmth gets judged first. “Friend or foe?” comes before “Capable?” (Fiske, Cuddy & Glick, 2007).\n\nIn practice: when you meet someone, show interest and goodwill before you show off. In sales or negotiation, start by understanding their problem before you pitch your solution."
+    },
+    {
+      "heading": "Built in drops, lost in buckets",
+      "body": "Risk researcher Paul Slovic (1993) described the **asymmetry of trust**: negative events weigh more than positive ones, so trust is destroyed much faster than it's built.\n\nThat means trust comes from many **small promises kept precisely**: arriving on time, doing what you said, following up when you said you would.",
+      "callout": {
+        "kind": "try",
+        "body": "Make one small, specific promise this week, like “I'll send you that link tonight,” and keep it exactly."
+      }
+    },
+    {
+      "heading": "Flaws and openness",
+      "body": "A small blunder can make a **competent** person more likable. This is called the **pratfall effect** (Aronson, 1966). But it only helps if your competence is already clear. For someone who seems incompetent, a blunder makes things worse.\n\nAdmitting your mistakes quickly signals integrity. Sharing personal things builds closeness when it's **gradual and mutual**: each person opens up a little more in turn (Aron et al., 1997)."
+    },
+    {
+      "heading": "Spotting fake trust-building",
+      "body": "Manipulators fake these same signals. They rush closeness, overshare early so you feel you owe them your own secrets, claim impressive credentials and pile on flattery.\n\nReal trustworthiness is **consistent over time and across situations**. Check whether their words match their actions, whether they keep small promises, and how they treat people who can't do anything for them, like a waiter."
+    }
+  ],
+  "takeaways": [
+    "People trust you when they see ability, benevolence and integrity. A weakness in one drags down the rest.",
+    "Lead with warmth, then show competence.",
+    "Trust grows through small kept promises and can be lost quickly, so be consistent."
+  ],
+  "quiz": [
+    {
+      "type": "mc",
+      "prompt": "Which three factors make up the ABI model of trust?",
+      "options": [
+        "Attraction, belief, interest",
+        "Ability, benevolence, integrity",
+        "Authority, bravery, intelligence",
+        "Appearance, body language, intuition"
+      ],
+      "answer": 1,
+      "explain": "Ability (can you do it?), benevolence (do you care about me?) and integrity (do you keep your word?)."
+    },
+    {
+      "type": "scenario",
+      "setup": "A financial advisor is brilliant and open about how he gets paid. But he keeps steering you toward whatever earns him the biggest commission, even when it doesn't fit your goals.",
+      "prompt": "Which ingredient of trust is weak?",
+      "options": ["Ability", "Benevolence", "Neither. He's trustworthy"],
+      "answer": 1,
+      "explain": "He's capable and open, but he doesn't seem to care about your interests. That's a benevolence problem."
+    },
+    {
+      "type": "mc",
+      "prompt": "You're meeting a potential business partner for the first time. According to warmth-competence research, what should you lead with?",
+      "options": [
+        "Your accomplishments",
+        "Genuine interest in them and their goals",
+        "A tough bargaining position",
+        "Jokes at their expense"
+      ],
+      "answer": 1,
+      "explain": "Warmth is judged first. Once they feel you're on their side, your competence lands better."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "A small blunder makes anyone more likable.",
+      "answer": false,
+      "explain": "The pratfall effect only helps people who already seem competent. For others, it backfires."
+    },
+    {
+      "type": "mc",
+      "prompt": "Which is the best everyday way to build trust?",
+      "options": [
+        "One big gesture",
+        "Keeping many small promises exactly",
+        "Agreeing with everything they say",
+        "Copying their every movement"
+      ],
+      "answer": 1,
+      "explain": "Trust is built in drops: many small, reliable actions over time."
+    }
+  ],
+  "sources": [
+    "Mayer, R. C., Davis, J. H. & Schoorman, F. D. (1995). An integrative model of organizational trust. *Academy of Management Review*, 20(3).",
+    "Fiske, S. T., Cuddy, A. J. C. & Glick, P. (2007). Universal dimensions of social cognition: Warmth and competence. *Trends in Cognitive Sciences*, 11(2).",
+    "Slovic, P. (1993). Perceived risk, trust, and democracy. *Risk Analysis*, 13(6).",
+    "Aronson, E., Willerman, B. & Floyd, J. (1966). The effect of a pratfall on increasing interpersonal attractiveness. *Psychonomic Science*, 4(6).",
+    "Aron, A. et al. (1997). The experimental generation of interpersonal closeness. *Personality and Social Psychology Bulletin*, 23(4)."
+  ]
+}

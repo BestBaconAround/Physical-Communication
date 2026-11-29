@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" role="img" aria-label="Two smiling faces. Face A smiles with the mouth only. Face B also narrows the eyes, raises the cheeks and shows crow's feet.">
+<title>Two smiling faces. Face A smiles with the mouth only. Face B also narrows the eyes, raises the cheeks and shows crow's feet.</title>
+<rect width="400" height="290" rx="18" fill="#F4EFE7"/>
+<circle cx="34" cy="144" r="13" fill="#F1C9A5"/>
+<circle cx="182" cy="144" r="13" fill="#F1C9A5"/>
+<ellipse cx="108" cy="138" rx="70" ry="78" fill="#F1C9A5"/>
+<path d="M36,128 C32,46 184,46 180,128 C166,90 88,78 36,128Z" fill="#8A5A2B"/>
+<path d="M64,110 q16,-8 30,-2" stroke="#8A5A2B" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M122,108 q16,-6 30,2" stroke="#8A5A2B" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="79" cy="134" rx="11" ry="8" fill="#FFFFFF"/>
+<circle cx="79" cy="134" r="5.5" fill="#1F2A44"/>
+<circle cx="81" cy="132" r="1.6" fill="#FFFFFF"/>
+<ellipse cx="137" cy="134" rx="11" ry="8" fill="#FFFFFF"/>
+<circle cx="137" cy="134" r="5.5" fill="#1F2A44"/>
+<circle cx="139" cy="132" r="1.6" fill="#FFFFFF"/>
+<path d="M78,170 Q108,186 138,170" stroke="#8C3B3B" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M108,140 q-6,14 0,16" stroke="#B97E5E" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="218" cy="144" r="13" fill="#D9A07A"/>
+<circle cx="366" cy="144" r="13" fill="#D9A07A"/>
+<ellipse cx="292" cy="138" rx="70" ry="78" fill="#D9A07A"/>
+<path d="M220,128 C216,46 368,46 364,128 C350,90 272,78 220,128Z" fill="#1E1B18"/>
+<path d="M248,112 q16,-6 30,0" stroke="#1E1B18" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M306,112 q16,-6 30,0" stroke="#1E1B18" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M250,136 q13,-12 26,0" stroke="#1F2A44" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M252,143 q11,5 22,0" stroke="#B97E5E" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M246,130.4 L237.8,123.3" stroke="#B97E5E" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M246,134.0 L237.0,134.0" stroke="#B97E5E" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M246,137.6 L237.8,144.7" stroke="#B97E5E" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="252" cy="160" rx="15" ry="9" fill="#E07A5F" opacity=".35"/>
+<path d="M308,136 q13,-12 26,0" stroke="#1F2A44" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M310,143 q11,5 22,0" stroke="#B97E5E" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M338,130.4 L346.2,123.3" stroke="#B97E5E" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M338,134.0 L347.0,134.0" stroke="#B97E5E" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M338,137.6 L346.2,144.7" stroke="#B97E5E" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="332" cy="160" rx="15" ry="9" fill="#E07A5F" opacity=".35"/>
+<path d="M260,166 Q292,204 324,166 Z" fill="#7A2E2E"/>
+<path d="M264,168 Q292,180 320,168 L316,174 Q292,184 268,174Z" fill="#FFFFFF"/>
+<path d="M292,140 q-6,14 0,16" stroke="#B97E5E" stroke-width="3" fill="none" stroke-linecap="round"/><text x="108" y="262" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="middle">A</text><text x="292" y="262" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="600" fill="#1F2A44" text-anchor="middle">B</text>
+</svg>

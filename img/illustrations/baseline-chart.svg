@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" role="img" aria-label="A line chart of one man's fidgeting over a conversation. It stays inside his normal range, then briefly spikes. The spike is labelled: a change worth a question.">
+<title>A line chart of one man's fidgeting over a conversation. It stays inside his normal range, then briefly spikes. The spike is labelled: a change worth a question.</title>
+<rect width="400" height="280" rx="18" fill="#F4EFE7"/>
+<rect x="50" y="40" width="320" height="190" rx="10" fill="#FFFFFF"/>
+<rect x="50" y="132" width="320" height="40" fill="#2A9D8F" opacity=".14"/>
+<text x="62" y="190" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" fill="#2A9D8F" text-anchor="start">his normal range</text>
+<path d="M66.0,162.0 L84.0,153.0 L102.0,168.0 L120.0,157.5 L138.0,171.0 L156.0,154.5 L174.0,165.0 L192.0,156.0 L210.0,166.5 L228.0,159.0 L246.0,102.0 L264.0,93.0 L282.0,105.0 L300.0,156.0 L318.0,166.5 L336.0,154.5 L354.0,163.5" stroke="#1F2A44" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="264.0" cy="93.0" r="7" fill="#E07A5F"/>
+<path d="M254.0,89.0 L230.0,79.0" stroke="#E07A5F" stroke-width="2"/>
+<text x="226.0" y="73.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#E07A5F" text-anchor="end">a change</text>
+<text x="226.0" y="88.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="500" fill="#6B7185" text-anchor="end">worth a question</text>
+<text x="210.0" y="260" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="500" fill="#6B7185" text-anchor="middle">time in the conversation  →</text>
+<text font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" fill="#6B7185" transform="translate(32 175.0) rotate(-90)">fidgeting</text>
+</svg>

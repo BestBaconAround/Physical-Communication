@@ -1,0 +1,107 @@
+{
+  "id": "mp-2-dark-personalities",
+  "title": "Dark personalities: spot them, protect yourself",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "The Dark Triad",
+      "body": "Psychologists Delroy Paulhus and Kevin Williams (2002) described three overlapping traits:\n\n- **Narcissism**: grandiosity, entitlement and a hunger for admiration.\n- **Machiavellianism**: cynical, calculated manipulation. The ends justify the means.\n- **Psychopathy**: impulsivity, thrill-seeking, and low empathy and remorse.\n\nThese are **traits on a spectrum**. Everyone has a little of each. Only at the far end do they turn into dangerous patterns."
+    },
+    {
+      "heading": "What about “sociopaths”?",
+      "body": "“Sociopath” isn't an official diagnosis. The closest one is **antisocial personality disorder** (ASPD) in the DSM-5: a long-term pattern of disregarding other people's rights through deceit, impulsivity, aggression, recklessness, irresponsibility and lack of remorse. The DSM-5 estimates that between **0.2% and 3.3%** of people meet the criteria in a given year.\n\n**Psychopathy**, as measured by Robert Hare's checklist, overlaps with ASPD but isn't identical. It includes superficial charm, grandiosity, pathological lying, conning, shallow emotions and refusing to take responsibility."
+    },
+    {
+      "heading": "Red flags to watch over time",
+      "body": "No single moment reveals someone. Look for **patterns**:\n\n- Charm that feels too smooth, too fast.\n- Stories that keep changing, and lies even about small things.\n- It's never their fault. Every ex or old boss was “crazy.”\n- No real remorse: “Sorry you feel that way.”\n- Cruelty toward people or animals with less power, or treating a waiter very differently from you.\n- **Pity plays**: psychologist Martha Stout argues that repeated bad behavior combined with constant appeals for your sympathy is one of the most telling signs."
+    },
+    {
+      "heading": "Protect yourself",
+      "body": "- **Trust actions over words**, and patterns over moments.\n- **Set boundaries in advance** and enforce them consistently.\n- **Share less.** Personal details and insecurities can become leverage.\n- **Don't try to out-manipulate them.** You'll get pulled in deeper.\n- **Be boring.** Keep contact brief and unemotional. This is often called “grey rock.” It's popular advice rather than a researched method, but it makes you a less rewarding target.\n- **Get outside support**: friends, HR, a lawyer, or the police if you're in danger."
+    },
+    {
+      "heading": "Don't diagnose. Decide.",
+      "body": "Calling someone a “sociopath” or “narcissist” from the outside is unreliable even for experts, and it can be unfair. You don't need a label to act.\n\nAsk one question: **is this relationship consistently harming me?** If the answer is yes, protect yourself, whatever the reason behind their behavior.",
+      "callout": {
+        "kind": "caution",
+        "body": "If you're ever in danger, contact local emergency services. This course is educational and can't diagnose anyone."
+      }
+    }
+  ],
+  "takeaways": [
+    "Narcissism, Machiavellianism and psychopathy are traits on a spectrum. Patterns matter, not single moments.",
+    "Red flags: no remorse, constant blame, shifting stories, cruelty to people with less power, and pity plays.",
+    "You don't need a diagnosis to protect yourself. Trust actions, set boundaries, share less and get support."
+  ],
+  "video": {
+    "id": "xYemnKEKx0c",
+    "title": "Strange answers to the psychopath test",
+    "channel": "TED",
+    "speaker": "Jon Ronson",
+    "duration": "18 min",
+    "note": "A journalist's funny, thoughtful look at the psychopath checklist, including the danger of labeling people too quickly."
+  },
+  "quiz": [
+    {
+      "type": "mc",
+      "prompt": "Which of these is NOT one of the Dark Triad traits?",
+      "options": [
+        "Narcissism",
+        "Machiavellianism",
+        "Psychopathy",
+        "Introversion"
+      ],
+      "answer": 3,
+      "explain": "Introversion is just a preference for quieter settings. It has nothing to do with the Dark Triad."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "“Sociopath” is an official diagnosis in the DSM-5.",
+      "answer": false,
+      "explain": "It's a popular term. The closest diagnosis is antisocial personality disorder."
+    },
+    {
+      "type": "scenario",
+      "setup": "A potential business partner is charming. But every past partner “screwed him over,” he was rude to the waiter, and his story about why he left his last company has changed twice.",
+      "prompt": "What's the smartest response?",
+      "options": [
+        "Bad luck. Give him the full benefit of the doubt",
+        "That's a pattern of red flags. Slow down, check references and get everything in writing",
+        "Label him a psychopath and warn everyone",
+        "Try to manipulate him first"
+      ],
+      "answer": 1,
+      "explain": "Several red flags together justify caution and verification. You don't need a diagnosis to protect yourself."
+    },
+    {
+      "type": "mc",
+      "prompt": "Someone with a pattern of manipulation keeps pulling you into drama. What's the best response?",
+      "options": [
+        "Out-manipulate them",
+        "Firm boundaries, share less, keep contact brief and get support",
+        "Explain their diagnosis to them",
+        "Give in to keep the peace"
+      ],
+      "answer": 1,
+      "explain": "Boundaries, distance and support protect you. Fighting fire with fire pulls you deeper in."
+    },
+    {
+      "type": "mc",
+      "prompt": "Why should you avoid armchair-diagnosing people?",
+      "options": [
+        "It's illegal",
+        "Even experts can't reliably diagnose from a distance, and you don't need a label to protect yourself",
+        "Personality disorders don't exist",
+        "Because everyone is a narcissist"
+      ],
+      "answer": 1,
+      "explain": "Focus on behavior and its effect on you. That's what you can see and act on."
+    }
+  ],
+  "sources": [
+    "Paulhus, D. L. & Williams, K. M. (2002). The Dark Triad of personality: Narcissism, Machiavellianism, and psychopathy. *Journal of Research in Personality*, 36(6).",
+    "American Psychiatric Association (2013). *Diagnostic and Statistical Manual of Mental Disorders* (5th ed.): Antisocial Personality Disorder.",
+    "Hare, R. D. (2003). *The Hare Psychopathy Checklist–Revised* (2nd ed.). Multi-Health Systems.",
+    "Stout, M. (2005). *The Sociopath Next Door*. Broadway Books."
+  ]
+}

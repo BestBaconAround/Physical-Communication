@@ -1,0 +1,141 @@
+{
+  "id": "bl-2-comfort-discomfort",
+  "title": "Comfort and discomfort signals",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "Your body leaks comfort and stress",
+      "body": "The most useful thing body language reveals isn't truth or lies. It's **comfort versus discomfort**.\n\nWhen people feel at ease, their bodies loosen: relaxed shoulders, open torso, leaning in, real smiles. Under stress, the body tightens and protects itself: leaning away, blocking with objects, going still, self-soothing.",
+      "callout": {
+        "kind": "caution",
+        "body": "Former FBI agent Joe Navarro made this comfort/discomfort lens popular. It's a useful way to think, but many of the specific cues haven't been tested in careful studies. Treat them as hints, and always combine them with baseline and context."
+      }
+    },
+    {
+      "heading": "Self-soothing",
+      "body": "Under stress, many people touch themselves without noticing: rubbing the neck, touching the face, playing with hair or a ring, rubbing palms on their thighs, or blowing out their cheeks.\n\nPsychologists call these self-touches **adaptors**, and they tend to increase with anxiety. But people also rub their neck because it itches. What you're looking for is a **spike right after a specific topic**.",
+      "figure": {
+        "src": "img/illustrations/neck-touch.svg",
+        "alt": "A seated man at a cafe table rubs the side of his neck with one hand.",
+        "caption": "Neck touching is a common self-soothing gesture, especially in men."
+      }
+    },
+    {
+      "heading": "Feet and torso point where we want to go",
+      "body": "People control their faces well, but rarely think about their feet. A popular rule of thumb: when someone wants to leave, their feet or torso often turn toward the exit while their face stays polite. People who are engaged tend to square up and face you fully.\n\nIf you notice it, wrap up gracefully. Ending a conversation slightly before the other person wants it to end leaves a better impression than overstaying.",
+      "figure": {
+        "src": "img/illustrations/feet-door.svg",
+        "alt": "Two men talk near an exit door. The man in the middle faces the speaker with his head, but his feet point toward the door.",
+        "caption": "Head says “I'm listening.” Feet say “I'm leaving.”"
+      }
+    },
+    {
+      "heading": "A real smile versus a polite one",
+      "body": "A felt smile, often called a **Duchenne smile** after the 19th-century French scientist who studied it, uses the muscle around the eyes. The cheeks lift, the eyes narrow and crow's feet appear. A polite smile mostly moves the mouth. Polite smiles also tend to switch on and off abruptly, while felt smiles fade more gradually.",
+      "figure": {
+        "src": "img/illustrations/smile-compare.svg",
+        "alt": "Face A smiles with the mouth only. Face B narrows the eyes, raises the cheeks and shows crow's feet.",
+        "caption": "A: polite smile. B: the eyes join in."
+      },
+      "callout": {
+        "kind": "science",
+        "body": "Later studies found that people can produce the eye crinkle on purpose too (Krumhuber & Manstead, 2009). It's a good clue, not proof."
+      }
+    },
+    {
+      "heading": "Use it as a mood meter",
+      "body": "Think of comfort cues as a live gauge of how the conversation is going:\n\n- **Comfort rising**: keep going, you're on the right track.\n- **Discomfort rising**: slow down, change the angle, or ask how they're feeling about it.\n\nIt works on dates, in sales calls and with friends, and it works on you too. Notice when you start rubbing your own neck."
+    }
+  ],
+  "takeaways": [
+    "Body language is best at showing comfort versus discomfort, not truth versus lies.",
+    "Self-soothing touches tend to rise with stress. Look for a spike right after a topic.",
+    "A felt smile reaches the eyes, but eye crinkles can be faked too. Use it as one clue."
+  ],
+  "video": {
+    "id": "4jwUXV4QaTw",
+    "title": "Former FBI Agent Explains How to Read Body Language",
+    "channel": "WIRED",
+    "speaker": "Joe Navarro",
+    "duration": "15 min",
+    "note": "Navarro spent 25 years in the FBI and is a fun teacher. Keep this lesson's rule in mind while watching: many specific cues are hints, not proof."
+  },
+  "quiz": [
+    {
+      "type": "spot",
+      "prompt": "He was relaxed until you asked about his job. Tap the self-soothing cue.",
+      "image": {
+        "src": "img/illustrations/neck-touch.svg",
+        "alt": "A seated man at a cafe table rubs the side of his neck with one hand while the other rests on his lap."
+      },
+      "hotspot": {
+        "x": 44,
+        "y": 33,
+        "w": 17,
+        "h": 22
+      },
+      "explain": "The hand on his neck. Neck touching is a common self-soothing gesture. Since it started right after a specific question, it's worth a gentle follow-up."
+    },
+    {
+      "type": "spot",
+      "prompt": "Tap the feature that best suggests face B's smile is felt, not just polite.",
+      "image": {
+        "src": "img/illustrations/smile-compare.svg",
+        "alt": "Two smiling faces side by side, labelled A and B."
+      },
+      "hotspot": {
+        "x": 57,
+        "y": 34,
+        "w": 35,
+        "h": 22
+      },
+      "explain": "The eyes. Both faces smile with the mouth, but B's eyes narrow, the cheeks lift and crow's feet appear. That's the Duchenne marker."
+    },
+    {
+      "type": "spot",
+      "prompt": "The man in the coral shirt says, “No rush, keep going!” Tap the cue that suggests he'd like to leave.",
+      "image": {
+        "src": "img/illustrations/feet-door.svg",
+        "alt": "Two men talk near an exit door. The man in the coral shirt is in the middle."
+      },
+      "hotspot": {
+        "x": 32,
+        "y": 78,
+        "w": 24,
+        "h": 18
+      },
+      "explain": "His feet. His head faces the speaker, but both feet point toward the exit. Treat it as a hint and offer him an easy way out."
+    },
+    {
+      "type": "mc",
+      "prompt": "Which statement about the comfort/discomfort lens is most accurate?",
+      "options": [
+        "It's a proven way to detect lies",
+        "It's a useful way to read mood, but many specific cues are hints, not proof",
+        "It only works on strangers",
+        "Feet never lie"
+      ],
+      "answer": 1,
+      "explain": "Comfort and discomfort are real and visible, but stress has many causes and many specific cues lack strong research. Use them to guide questions, not verdicts."
+    },
+    {
+      "type": "scenario",
+      "setup": "You're buying a used car. The salesman is relaxed and joking until you ask whether the car has ever been in an accident. He rubs his neck, his voice tightens, and he says, “Clean as a whistle.”",
+      "prompt": "What's your best next move?",
+      "options": [
+        "Take his word for it",
+        "Accuse him of lying",
+        "Note the shift and verify: ask for the vehicle history report and an independent inspection",
+        "Walk out immediately"
+      ],
+      "answer": 2,
+      "explain": "The cluster after one question is a reason to check, not proof. Verifying with documents and an inspection protects you whether he's honest or not."
+    }
+  ],
+  "sources": [
+    "Ekman, P. & Friesen, W. V. (1969). The repertoire of nonverbal behavior: Categories, origins, usage, and coding. *Semiotica*, 1(1).",
+    "Krumhuber, E. G. & Manstead, A. S. R. (2009). Can Duchenne smiles be feigned? New evidence on felt and false smiles. *Emotion*, 9(6).",
+    "Krumhuber, E. & Kappas, A. (2005). Moving smiles: The role of dynamic components for the perception of the genuineness of smiles. *Journal of Nonverbal Behavior*, 29(1).",
+    "Navarro, J. (2008). *What Every Body Is Saying*. HarperCollins."
+  ]
+}

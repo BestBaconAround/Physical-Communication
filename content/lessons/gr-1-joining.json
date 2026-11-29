@@ -1,0 +1,104 @@
+{
+  "id": "gr-1-joining",
+  "title": "Joining a group and being liked",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "Read the shape of the group",
+      "body": "When people stand and talk, they form shapes. Researcher Adam Kendon called them **F-formations**.\n\n- A **closed circle**, or two people facing each other closely, is a private conversation.\n- A **horseshoe**, or a circle with a gap, is open to newcomers.\n\nApproach from the open side, catch someone's eye briefly, and wait for a natural pause before you speak. If bodies shift to make room, you're welcome.",
+      "figure": {
+        "src": "img/illustrations/group-join.svg",
+        "alt": "Top-down view of a party: five people in a horseshoe with a gap facing you, and a pair facing each other closely.",
+        "caption": "The horseshoe is open. The close pair is private."
+      }
+    },
+    {
+      "heading": "Listen first, then add",
+      "body": "Newcomers who charge in with their own topic come across as pushy. Listen first, follow the current topic, and add to it.\n\nThen ask **follow-up questions**. In studies of conversations and speed dates, people who asked more questions, especially follow-ups, were liked more (Huang et al., 2017). On speed dates, they got more second dates."
+    },
+    {
+      "heading": "They like you more than you think",
+      "body": "After talking with strangers, people consistently **underestimate how much the other person liked them**. Researchers call this the **liking gap** (Boothby et al., 2018).\n\nYour inner critic is a poor judge of how you came across. Don't retreat early because of it."
+    },
+    {
+      "heading": "What makes groups warm to you",
+      "body": "Belonging is a basic human need (Baumeister & Leary, 1995). Groups warm to people who make them feel included and valued:\n\n- **Use names.** Remember them and use them.\n- **Give credit** to others in front of the group.\n- **Find real things in common.** We like people who are similar to us.\n- **Show up regularly.** Familiarity breeds liking. This is the mere-exposure effect (Zajonc, 1968).\n- **Help first**, without keeping score."
+    },
+    {
+      "heading": "Win approval without losing yourself",
+      "body": "Chasing approval too hard, by agreeing with everything or laughing at every joke, comes across as insecure and fake. It's fine to disagree respectfully. Groups tend to respect people who are warm and also have a spine.",
+      "callout": {
+        "kind": "caution",
+        "body": "Be wary of groups that demand quick conformity, shower newcomers with intense affection, or pull you away from your other friends. Those are warning signs of high-control groups. The manipulation module covers this pattern."
+      }
+    }
+  ],
+  "takeaways": [
+    "Join groups from their open side, listen first, then add to the current topic.",
+    "Ask follow-up questions. People like you more than you think.",
+    "Familiarity, names, credit and real help win groups over. Desperation doesn't."
+  ],
+  "quiz": [
+    {
+      "type": "spot",
+      "prompt": "You want to join a conversation at this party. Tap the best place to stand.",
+      "image": {
+        "src": "img/illustrations/group-join.svg",
+        "alt": "Top-down view of a party. Five people stand in a horseshoe with a gap facing you. Two people stand close together facing each other."
+      },
+      "hotspot": { "x": 32, "y": 55, "w": 24, "h": 24 },
+      "explain": "The gap in the horseshoe. It's open toward you, so stepping into it completes the circle. The close pair on the right is a private conversation."
+    },
+    {
+      "type": "scenario",
+      "setup": "Someone in the group says they just got back from Japan.",
+      "prompt": "Which is a follow-up question?",
+      "options": [
+        "“What do you do for work?”",
+        "“What was the best thing you ate there?”",
+        "“I went to Mexico last year.”",
+        "“Cool.”"
+      ],
+      "answer": 1,
+      "explain": "A follow-up builds on what they just said. It shows you were listening, and it's linked to being liked more."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "After talking with strangers, people usually overestimate how much the other person liked them.",
+      "answer": false,
+      "explain": "The opposite. People underestimate it. That's the liking gap."
+    },
+    {
+      "type": "scenario",
+      "setup": "Two coworkers are standing close, facing each other and speaking quietly in the break room.",
+      "prompt": "What's the best move?",
+      "options": [
+        "Walk up and join in",
+        "Give them space. It's a closed formation",
+        "Stand behind them and listen",
+        "Interrupt with a joke"
+      ],
+      "answer": 1,
+      "explain": "Close, face-to-face and quiet signals a private conversation. Catch them later."
+    },
+    {
+      "type": "mc",
+      "prompt": "What's the best long-term way to win a group over?",
+      "options": [
+        "Agree with everyone",
+        "Show up regularly, remember names and help without keeping score",
+        "Dominate conversations with your best stories",
+        "Act aloof so they come to you"
+      ],
+      "answer": 1,
+      "explain": "Familiarity, attention and generosity build belonging over time."
+    }
+  ],
+  "sources": [
+    "Kendon, A. (1990). *Conducting Interaction: Patterns of Behavior in Focused Encounters*. Cambridge University Press.",
+    "Huang, K., Yeomans, M., Brooks, A. W., Minson, J. & Gino, F. (2017). It doesn't hurt to ask: Question-asking increases liking. *Journal of Personality and Social Psychology*, 113(3).",
+    "Boothby, E. J., Cooney, G., Sandstrom, G. M. & Clark, M. S. (2018). The liking gap in conversations: Do people like us more than we think? *Psychological Science*, 29(11).",
+    "Baumeister, R. F. & Leary, M. R. (1995). The need to belong. *Psychological Bulletin*, 117(3).",
+    "Zajonc, R. B. (1968). Attitudinal effects of mere exposure. *Journal of Personality and Social Psychology*, 9(2)."
+  ]
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" role="img" aria-label="A loop of three stages that repeats: charm (love bombing), pressure (guilt, urgency), and doubt (denial, blame).">
+<title>A loop of three stages that repeats: charm (love bombing), pressure (guilt, urgency), and doubt (denial, blame).</title>
+<rect width="400" height="290" rx="18" fill="#F4EFE7"/>
+<defs><marker id="ac" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#6B7185"/></marker></defs>
+<path d="M241.3,72.3 A88,88 0 0 1 287.9,153.1" stroke="#6B7185" stroke-width="2.5" fill="none" marker-end="url(#ac)"/>
+<path d="M246.6,224.6 A88,88 0 0 1 153.4,224.6" stroke="#6B7185" stroke-width="2.5" fill="none" marker-end="url(#ac)"/>
+<path d="M112.1,153.1 A88,88 0 0 1 158.7,72.3" stroke="#6B7185" stroke-width="2.5" fill="none" marker-end="url(#ac)"/>
+<rect x="142.0" y="38.0" width="116" height="48" rx="12" fill="#E07A5F"/>
+<text x="200.0" y="60.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Charm</text>
+<text x="200.0" y="76.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="middle">love bombing</text>
+<rect x="218.2" y="170.0" width="116" height="48" rx="12" fill="#33425F"/>
+<text x="276.21023553303064" y="192.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pressure</text>
+<text x="276.21023553303064" y="208.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="middle">guilt, urgency</text>
+<rect x="65.8" y="170.0" width="116" height="48" rx="12" fill="#7A4E7E"/>
+<text x="123.78976446696939" y="192.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Doubt</text>
+<text x="123.78976446696939" y="208.0" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF" text-anchor="middle">denial, blame</text>
+<text x="200" y="154" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#6B7185" text-anchor="middle">repeat</text>
+</svg>

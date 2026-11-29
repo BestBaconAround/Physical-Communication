@@ -1,0 +1,112 @@
+{
+  "id": "em-1-what-is-emotion",
+  "title": "What an emotion is",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "More than a feeling",
+      "body": "Most researchers describe an emotion as a **package** that unfolds in seconds:\n\n- an **appraisal**: your brain's quick judgment of what's happening and what it means for you\n- **body changes**: heart rate, breathing, muscle tension\n- a **feeling** you're aware of\n- an **urge to act**: approach, attack, flee, hide\n- often an **expression** on your face or in your voice\n\nEmotions are short. **Moods** last hours or days and are vaguer, with no clear trigger."
+    },
+    {
+      "heading": "What emotions are for",
+      "body": "Emotions are fast decision helpers. Fear gets you ready to escape. Anger gets you ready to push through an obstacle or an injustice. Disgust keeps you away from things that could make you sick. Joy tells you to keep doing what's working. Sadness slows you down and draws support from others.\n\nThey're useful signals, not commands, and they can be wrong. The appraisal might say “snake!” when it's a stick."
+    },
+    {
+      "heading": "Do faces show emotion the same way everywhere?",
+      "body": "Paul Ekman's research suggested six basic emotions (happiness, sadness, fear, anger, surprise and disgust), each with a universal facial expression. That view shaped decades of thinking.",
+      "callout": {
+        "kind": "science",
+        "body": "A large 2019 review led by Lisa Feldman Barrett found faces match the “textbook” expression much less often than people assume. By some estimates, people scowl when angry only about 30% of the time, and they also scowl for other reasons, like concentrating or squinting in the sun. Faces carry information, but context matters a lot."
+      }
+    },
+    {
+      "heading": "Reading emotion in others",
+      "body": "You can't read emotions off a face like a dial. Combine the face with the body, the voice, the situation and the person's baseline.\n\nThen check, out loud: “You seem frustrated. Am I reading that right?” Naming what you see, and letting people correct you, is a big part of empathy.\n\nThe same goes for you. Noticing your own body signals, like a tight chest or a hot face, is your early-warning system.",
+      "callout": {
+        "kind": "try",
+        "body": "Three times today, pause and name your emotion in one or two words, then rate it from 0 to 10."
+      }
+    },
+    {
+      "heading": "Emotions are contagious",
+      "body": "People catch each other's emotions by subtly mimicking faces, voices and postures. Researchers call this **emotional contagion** (Hatfield, Cacioppo & Rapson, 1993).\n\nOne calm person can settle a tense room, and one panicking person can spread panic. Your own calm is a tool. And when you suddenly feel worked up around an angry customer or a hyped-up salesman, ask yourself whose emotion it really is."
+    }
+  ],
+  "takeaways": [
+    "An emotion is a package: appraisal, body changes, feeling, urge to act and expression.",
+    "Faces don't map neatly onto emotions. Read the whole person in context, and ask.",
+    "Emotions are contagious. Your calm can steady others, and you can catch other people's moods."
+  ],
+  "video": {
+    "id": "0gks6ceq4eQ",
+    "title": "You aren't at the mercy of your emotions, your brain creates them",
+    "channel": "TED",
+    "speaker": "Lisa Feldman Barrett",
+    "duration": "18 min",
+    "note": "The neuroscientist who led the 2019 review of facial expressions explains how the brain builds emotions."
+  },
+  "quiz": [
+    {
+      "type": "mc",
+      "prompt": "Which part of an emotion is your quick judgment of what a situation means for you?",
+      "options": [
+        "Appraisal",
+        "Mood",
+        "Expression",
+        "Action urge"
+      ],
+      "answer": 0,
+      "explain": "The appraisal is the brain's fast read of the situation. It kicks off the rest of the package."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "People almost always scowl when they're angry.",
+      "answer": false,
+      "explain": "A major 2019 review found faces match textbook expressions much less often than assumed. People scowl in anger only a minority of the time."
+    },
+    {
+      "type": "scenario",
+      "setup": "During your pitch, a coworker is frowning and squinting at her screen.",
+      "prompt": "What's the best read?",
+      "options": [
+        "She's angry with you",
+        "You can't tell yet. It could be concentration, glare or disagreement. Ask: “Anything unclear so far?”",
+        "She's bored",
+        "She's sad"
+      ],
+      "answer": 1,
+      "explain": "A frown has many causes. A light check-in turns a guess into information."
+    },
+    {
+      "type": "mc",
+      "prompt": "What's the difference between an emotion and a mood?",
+      "options": [
+        "They're the same thing",
+        "Emotions are brief reactions to something specific. Moods last longer and are more diffuse",
+        "Moods are always stronger",
+        "Emotions are only negative"
+      ],
+      "answer": 1,
+      "explain": "Emotions are short, triggered reactions. Moods are longer, vaguer background states."
+    },
+    {
+      "type": "scenario",
+      "setup": "In a waiting room, a customer is yelling at the staff. It has nothing to do with you, but your jaw is clenching and your heart is racing.",
+      "prompt": "What's happening?",
+      "options": [
+        "You're about to be attacked",
+        "Emotional contagion: you're catching his anger. Notice it and take a slow breath",
+        "You're secretly angry at the staff",
+        "Nothing at all"
+      ],
+      "answer": 1,
+      "explain": "You're picking up his emotion. Noticing it is the first step to not acting on it."
+    }
+  ],
+  "sources": [
+    "Barrett, L. F. et al. (2019). Emotional expressions reconsidered: Challenges to inferring emotion from human facial movements. *Psychological Science in the Public Interest*, 20(1).",
+    "Ekman, P. (1992). An argument for basic emotions. *Cognition and Emotion*, 6(3–4).",
+    "Hatfield, E., Cacioppo, J. T. & Rapson, R. L. (1993). Emotional contagion. *Current Directions in Psychological Science*, 2(3).",
+    "Scherer, K. R. (2005). What are emotions? And how can they be measured? *Social Science Information*, 44(4)."
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "iv-1-rapport",
+  "title": "Rapport beats pressure",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "What the professionals learned",
+      "body": "Movies show interrogators shouting and threatening. The research says that's the wrong approach.\n\nIn 2009 the US created the **High-Value Detainee Interrogation Group** (HIG), a joint effort of the FBI, CIA and Department of Defense, and funded research on what actually works. The consistent answer: **rapport-based, respectful interviewing** gets more and better information than pressure.\n\nA study of real UK counter-terrorism interviews found that rapport-based approaches drew out more useful information, while hostile tactics drew out less (Alison et al., 2013)."
+    },
+    {
+      "heading": "The stairway",
+      "body": "FBI hostage negotiators use the **Behavioral Change Stairway Model**: active listening, then empathy, then rapport, then influence, then change (Vecchi et al., 2005).\n\nYou can't skip steps. Most people try to jump straight to influence by arguing and convincing, and wonder why nobody budges.",
+      "figure": {
+        "src": "img/illustrations/rapport-stairway.svg",
+        "alt": "A staircase of five steps: active listening, empathy, rapport, influence, change.",
+        "caption": "Influence only works once the steps below it are in place."
+      }
+    },
+    {
+      "heading": "Your active-listening toolkit",
+      "body": "Counselors use a toolkit called **OARS**:\n\n- **Open questions**: “How did you get into that?” instead of “Do you like your job?”\n- **Affirmations**: recognize effort or values. “That took guts.”\n- **Reflections**: say back what you heard. “So you felt stuck there.”\n- **Summaries**: “Let me make sure I've got this…”\n\nTwo extras: **name the emotion** (“Sounds like that was frustrating”) and **use pauses**. Most people rush to fill a silence, often with the most interesting part."
+    },
+    {
+      "heading": "The Scharff technique",
+      "body": "Hanns Scharff, a German interrogator in World War II, got information from captured Allied pilots without threats. He was friendly, took prisoners on walks, and acted as if he already knew almost everything, so pilots would casually confirm or correct small details.\n\nModern studies by Pär Anders Granhag and colleagues found the approach draws out more new information than direct questions, and that people underestimate how much they've revealed.",
+      "callout": {
+        "kind": "caution",
+        "title": "Use it as a shield",
+        "body": "Salespeople, scammers and competitors use the same move on you: “I heard you're about to sign with X?” You correct them, and you've just leaked information. Notice when you're about to confirm or correct something you shouldn't share."
+      }
+    },
+    {
+      "heading": "A CIA lesson about your own mind",
+      "body": "Richards Heuer, a CIA veteran, wrote *Psychology of Intelligence Analysis* (1999). His warning: **we see what we expect to see**, and first impressions stick even after the evidence changes.\n\nHis fix, called **Analysis of Competing Hypotheses**: list several possible explanations, then look for evidence that rules each one *out*, instead of collecting evidence for your favorite.",
+      "callout": {
+        "kind": "try",
+        "body": "The next time you're sure what someone meant by a look or a text, write down two other explanations. Then ask yourself what would tell them apart."
+      }
+    }
+  ],
+  "takeaways": [
+    "Rapport and respect get more information than pressure. The research is consistent.",
+    "Climb the stairway: listen, empathize, build rapport, and only then try to influence.",
+    "Watch for elicitation: correcting someone's “wrong guess” is a common way people leak information."
+  ],
+  "quiz": [
+    {
+      "type": "mc",
+      "prompt": "What did research on real counter-terrorism interviews find?",
+      "options": [
+        "Pressure and threats produced the most information",
+        "Rapport-based approaches produced more useful information",
+        "Both approaches worked equally well",
+        "Staying silent was the only thing that worked"
+      ],
+      "answer": 1,
+      "explain": "Alison and colleagues (2013) found rapport-based interviewing increased useful information, while hostile tactics reduced it."
+    },
+    {
+      "type": "mc",
+      "prompt": "What's the order of the Behavioral Change Stairway?",
+      "options": [
+        "Influence, rapport, empathy, listening, change",
+        "Active listening, empathy, rapport, influence, change",
+        "Rapport, influence, listening, empathy, change",
+        "Empathy, change, rapport, listening, influence"
+      ],
+      "answer": 1,
+      "explain": "Listening comes first. Each step rests on the one below it."
+    },
+    {
+      "type": "scenario",
+      "setup": "At a networking event, someone says, “So I hear your company is about to lose its biggest client to us.” You know that's false, and you're tempted to say, “No, actually we just renewed for three years.”",
+      "prompt": "What's going on?",
+      "options": [
+        "Friendly small talk",
+        "Possible elicitation: a false claim designed to get you to correct it with real information",
+        "They're a liar, so they're a bad person",
+        "Mirroring"
+      ],
+      "answer": 1,
+      "explain": "Making a confident wrong guess and waiting to be corrected is a classic way to get information. A neutral “Can't talk about clients, sorry” protects you."
+    },
+    {
+      "type": "scenario",
+      "setup": "A friend says, “Work's been rough lately.”",
+      "prompt": "Which response is a reflection?",
+      "options": [
+        "“You should quit.”",
+        "“Sounds like it's been wearing you down.”",
+        "“At least you have a job.”",
+        "“Mine too.”"
+      ],
+      "answer": 1,
+      "explain": "A reflection says back what you heard, including the feeling. It shows you're listening and invites them to say more."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Heuer argued that first impressions tend to stick, even after new evidence comes in.",
+      "answer": true,
+      "explain": "That's why he recommended testing several explanations against the evidence instead of trusting your first read."
+    }
+  ],
+  "sources": [
+    "Alison, L. J. et al. (2013). Why tough tactics fail and rapport gets results: Observing Rapport-Based Interpersonal Techniques (ORBIT) to generate useful information from terrorists. *Psychology, Public Policy, and Law*, 19(4).",
+    "Vecchi, G. M., Van Hasselt, V. B. & Romano, S. J. (2005). Crisis (hostage) negotiation: Current strategies and issues in high-risk conflict resolution. *Aggression and Violent Behavior*, 10(5).",
+    "Granhag, P. A., Oleszkiewicz, S., Strömwall, L. A. & Kleinman, S. M. (2015). Eliciting intelligence with the Scharff technique. *Law and Human Behavior*, 39(1).",
+    "Heuer, R. J. (1999). *Psychology of Intelligence Analysis*. Center for the Study of Intelligence, CIA.",
+    "Miller, W. R. & Rollnick, S. (2013). *Motivational Interviewing* (3rd ed.). Guilford Press."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "ly-1-coin-flip",
+  "title": "Why your gut is a coin flip",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "The big finding",
+      "body": "Researchers combined more than 200 studies covering about 24,000 people judging whether someone was lying. On average, people were right **54% of the time**, barely better than flipping a coin (Bond & DePaulo, 2006).\n\nPeople did better on truths than on lies, because we tend to assume others are honest. Researchers call this the **truth bias**, and in everyday life it's a healthy default: most of what people tell you is true.",
+      "figure": {
+        "src": "img/illustrations/lie-accuracy.svg",
+        "alt": "Bar chart: coin flip 50 percent, average person 54 percent, spotting lies 47 percent, spotting truths 61 percent.",
+        "caption": "Average accuracy in lie-detection studies. The dashed line is chance (50%)."
+      }
+    },
+    {
+      "heading": "The eye-contact myth",
+      "body": "In a survey across 58 countries, the most common belief about liars was that they **avoid eye contact** (Global Deception Research Team, 2006). A major review of 158 possible cues found that gaze aversion isn't related to lying at all (DePaulo et al., 2003).\n\nSkilled liars know the stereotype, so they hold your gaze.",
+      "callout": {
+        "kind": "myth",
+        "body": "**Myth:** “Liars look up and to the right.”\n\n**Fact:** Researchers tested this directly and found no link between eye direction and lying (Wiseman et al., 2012)."
+      }
+    },
+    {
+      "heading": "There's no Pinocchio's nose",
+      "body": "No behavior shows up in every liar and never in honest people. Nervous truth-tellers look “guilty”, because being doubted is stressful. Calm, practiced liars look honest.\n\nThe differences that do exist are small. On average liars give **fewer details**, their stories are **a bit less plausible** and less smoothly told, and they seem slightly more tense. Those differences are too weak to spot reliably in a single conversation. Our problem isn't looking at the wrong cues. The cues themselves are faint (Hartwig & Bond, 2011)."
+    },
+    {
+      "heading": "What about experts and micro-expressions?",
+      "body": "Police officers, judges and customs officers usually score only a little better than everyone else, though they tend to be much more **confident**.\n\n**Micro-expressions**, flashes of emotion lasting a fraction of a second, are real but rare, and they show up in honest people too (Porter & ten Brinke, 2008). Training people to spot them hasn't been shown to reliably improve lie detection.",
+      "callout": {
+        "kind": "caution",
+        "title": "The Othello error",
+        "body": "Psychologist Paul Ekman named this trap after Shakespeare's Othello, who read his innocent wife's fear as guilt. An honest person afraid of not being believed can look exactly like a liar. Confident lie-spotters make this mistake a lot."
+      }
+    },
+    {
+      "heading": "So what now?",
+      "body": "The good news: you can get a lot better at this, just not by staring at body language.\n\nThe methods that work focus on **what people say** and on **asking the right questions**. That's the next lesson."
+    }
+  ],
+  "takeaways": [
+    "People spot lies about 54% of the time, only a little better than chance.",
+    "Eye contact, fidgeting and looking up to the right don't reliably reveal lies.",
+    "Nervous honest people can look guilty and calm liars can look honest, so beware false accusations."
+  ],
+  "quiz": [
+    {
+      "type": "mc",
+      "prompt": "In large reviews of lie-detection research, how accurate are people on average?",
+      "options": ["About 34%", "About 54%", "About 74%", "About 90%"],
+      "answer": 1,
+      "explain": "About 54%, only a little better than the 50% you'd get by guessing (Bond & DePaulo, 2006)."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Liars avoid eye contact more than people telling the truth.",
+      "answer": false,
+      "explain": "It's the world's most common belief about lying, but a review of 158 cues found gaze aversion isn't linked to deception."
+    },
+    {
+      "type": "scenario",
+      "setup": "You ask your friend if he borrowed your car without asking. He's sweating, stammering and avoiding your eyes. He says no.",
+      "prompt": "What's the best conclusion?",
+      "options": [
+        "He's lying. Those are classic signs",
+        "You can't tell from this. Being suspected is stressful. Check the facts: mileage, fuel, who had the keys",
+        "He's honest, because liars stay calm",
+        "Watch for micro-expressions to be sure"
+      ],
+      "answer": 1,
+      "explain": "Stress looks the same in honest and dishonest people. Facts beat nerves. Check what can be checked."
+    },
+    {
+      "type": "mc",
+      "prompt": "What is the “Othello error”?",
+      "options": [
+        "Believing a liar because he's charming",
+        "Mistaking an honest person's fear of being disbelieved for a sign of lying",
+        "Assuming everyone lies",
+        "Forgetting to check the baseline"
+      ],
+      "answer": 1,
+      "explain": "Fear of not being believed looks a lot like guilt. Ekman named the error after Othello, who misread his innocent wife."
+    },
+    {
+      "type": "mc",
+      "prompt": "Which real difference between liars and truth-tellers has research found, even though it's small?",
+      "options": [
+        "Liars look up and to the right",
+        "Liars touch their nose",
+        "Liars tend to give fewer details and less plausible accounts",
+        "Liars blink less"
+      ],
+      "answer": 2,
+      "explain": "The most consistent differences are in what people say: fewer details and less plausible stories. The next lesson builds on exactly this."
+    }
+  ],
+  "sources": [
+    "Bond, C. F. & DePaulo, B. M. (2006). Accuracy of deception judgments. *Personality and Social Psychology Review*, 10(3).",
+    "DePaulo, B. M. et al. (2003). Cues to deception. *Psychological Bulletin*, 129(1).",
+    "Global Deception Research Team (2006). A world of lies. *Journal of Cross-Cultural Psychology*, 37(1).",
+    "Hartwig, M. & Bond, C. F. (2011). Why do lie-catchers fail? A lens model meta-analysis of human lie judgments. *Psychological Bulletin*, 137(4).",
+    "Porter, S. & ten Brinke, L. (2008). Reading between the lies: Identifying concealed and falsified emotions in universal facial expressions. *Psychological Science*, 19(5).",
+    "Wiseman, R. et al. (2012). The eyes don't have it: Lie detection and neuro-linguistic programming. *PLoS ONE*, 7(7).",
+    "Ekman, P. (1985). *Telling Lies*. W. W. Norton."
+  ]
+}

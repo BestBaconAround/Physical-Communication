@@ -1,0 +1,120 @@
+{
+  "id": "bl-1-three-rules",
+  "title": "The three rules: baseline, clusters, context",
+  "minutes": 5,
+  "cards": [
+    {
+      "heading": "Why most body-language advice fails",
+      "body": "Popular advice treats gestures like a dictionary: crossed arms mean *defensive*, touching your nose means *lying*. Real people don't work that way.\n\nA gesture can come from an emotion, but it can also come from habit, comfort, a cold room, a sore back or a chair with no armrests. People who read others well rely on three rules instead: **baseline**, **clusters** and **context**.",
+      "callout": {
+        "kind": "myth",
+        "body": "**Myth:** “93% of communication is nonverbal.”\n\n**Fact:** That number comes from two small 1967 lab studies where people heard single words like “dear” or “brute” in different tones of voice. Albert Mehrabian, who ran them, has said the figures only apply to feelings and attitudes when words and tone clash. Words matter a lot."
+      }
+    },
+    {
+      "heading": "Rule 1: Baseline",
+      "body": "Before you read anyone, learn their **normal**. Some people fidget all the time. Some blink a lot. Some avoid eye contact because they're shy, or because they grew up where a steady stare is rude.\n\nWatch during easy small talk. How do they sit, speak and gesture when nothing is at stake? Then look for **changes** from that baseline, especially right after a specific question or topic.",
+      "figure": {
+        "src": "img/illustrations/baseline-chart.svg",
+        "alt": "Line chart of one man's fidgeting during a conversation. It stays in his normal range, then briefly spikes.",
+        "caption": "What matters is the change from someone's normal, not the behavior itself."
+      }
+    },
+    {
+      "heading": "Rule 2: Clusters",
+      "body": "One cue is noise. **Several cues that change together, at the same moment,** are a signal.\n\nSay you're on a date and you mention moving abroad. Within a few seconds her smile fades, she leans back, her answers get shorter and she glances at her phone. Any one of those means little. All four at once tells you something shifted.\n\nNotice what a cluster doesn't tell you: *why*. Maybe she's not into travel. Maybe it reminded her of an ex. You only know that the topic mattered.",
+      "callout": {
+        "kind": "try",
+        "body": "In your next conversation, watch for one moment when three things change at once: voice, posture and face. Then notice what was said just before."
+      }
+    },
+    {
+      "heading": "Rule 3: Context",
+      "body": "The same cue can mean completely different things. This man has his arms crossed. Defensive? He's at a bus stop and it's −3°C.\n\nBefore you read a cue, check the obvious explanations: temperature, seating, tiredness, injury, culture, and what just happened in the room.",
+      "figure": {
+        "src": "img/illustrations/crossed-arms-cold.svg",
+        "alt": "A man in a beanie and scarf at a snowy bus stop crosses his arms. A thermometer reads minus three degrees.",
+        "caption": "Context first: crossed arms in the cold usually just mean cold."
+      },
+      "callout": {
+        "kind": "science",
+        "body": "Crossed arms don't even mean giving up. In one experiment, people who crossed their arms kept working on hard puzzles longer than people who didn't (Friedman & Elliot, 2008)."
+      }
+    },
+    {
+      "heading": "A cue is a question, not an answer",
+      "body": "Here's the real skill. When you notice a change, treat it as a reason to get **curious**, not as proof.\n\n- “You went quiet when I mentioned the weekend. Everything okay?”\n- “I can't tell if that idea landed. What do you think?”\n\nConfident, instant reads make great TV detectives and bad real-life decisions. A good reader notices, wonders and checks."
+    }
+  ],
+  "takeaways": [
+    "Learn someone's normal first, then watch for changes from it.",
+    "One cue is noise. A cluster of changes at the same moment is a signal.",
+    "Context explains most cues. A change is a reason to ask, not proof."
+  ],
+  "quiz": [
+    {
+      "type": "mc",
+      "prompt": "Your coworker always bounces his leg in meetings. Today he bounces it while presenting. What does that tell you?",
+      "options": [
+        "He's nervous about the presentation",
+        "He's probably hiding something",
+        "Not much. It's part of his baseline",
+        "He disagrees with the room"
+      ],
+      "answer": 2,
+      "explain": "He does it all the time, so it's his normal. A change from baseline would be more interesting, like if he suddenly went completely still."
+    },
+    {
+      "type": "scenario",
+      "setup": "On a first date she's chatty and leaning in. You mention you'd love to travel for a year. Within seconds her smile fades, she leans back, says “Oh, cool,” and checks her phone.",
+      "prompt": "What's the best read?",
+      "options": [
+        "She's lying about something",
+        "That topic shifted something for her. A light, curious question is worth it",
+        "She's bored with you. Wrap up the date",
+        "Nothing. Single cues mean nothing"
+      ],
+      "answer": 1,
+      "explain": "Several cues changed together right after one topic: that's a cluster. It tells you the topic mattered, not why. Ask lightly: “Not a travel person?”"
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Research shows that 93% of communication is nonverbal.",
+      "answer": false,
+      "explain": "The 93% figure comes from narrow lab studies about tone and single words. Mehrabian himself says it doesn't apply to communication in general."
+    },
+    {
+      "type": "mc",
+      "image": {
+        "src": "img/illustrations/crossed-arms-cold.svg",
+        "alt": "A man with crossed arms waits at a snowy bus stop at minus three degrees."
+      },
+      "prompt": "What's the most likely reason he's crossing his arms?",
+      "options": [
+        "He feels defensive",
+        "He's cold",
+        "He's hiding something",
+        "He's angry about the bus"
+      ],
+      "answer": 1,
+      "explain": "Context first. Snow, a scarf and −3°C explain the crossed arms better than any emotion does."
+    },
+    {
+      "type": "mc",
+      "prompt": "Which of these counts as a cluster?",
+      "options": [
+        "A single long blink",
+        "Three different cues changing together right after one question",
+        "Someone who always touches their face",
+        "Two cues an hour apart"
+      ],
+      "answer": 1,
+      "explain": "A cluster is several cues changing together at the same moment. Habits are baseline, and cues an hour apart aren't linked."
+    }
+  ],
+  "sources": [
+    "Mehrabian, A. & Wiener, M. (1967). Decoding of inconsistent communications. *Journal of Personality and Social Psychology*, 6(1).",
+    "Friedman, R. & Elliot, A. J. (2008). The effect of arm crossing on persistence and performance. *European Journal of Social Psychology*, 38(3).",
+    "Navarro, J. (2008). *What Every Body Is Saying*. HarperCollins."
+  ]
+}
