@@ -50,6 +50,11 @@
     "Power poses don't change your hormones. Preparation does more.",
     "Know the playbook (the flinch, strategic silence, staging, false deadlines), then pause and hold your ground."
   ],
+  "mission": {
+    "title": "Spot the playbook",
+    "task": "In your next negotiation, purchase or sales pitch (even an ad or a store sale), look for one tactic from the lesson: a flinch, strategic silence, staging or a false deadline. Just name it to yourself.",
+    "prompt": "Which tactic did you spot, and where?"
+  },
   "video": {
     "id": "tYv44wQYePg",
     "title": "How to win a negotiation, with former FBI hostage chief Chris Voss",

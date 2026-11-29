@@ -46,6 +46,11 @@
     "Ask follow-up questions. People like you more than you think.",
     "Familiarity, names, credit and real help win groups over. Desperation doesn't."
   ],
+  "mission": {
+    "title": "Join from the open side",
+    "task": "Next time you're around a group (work, a party, the gym), check the shape of a conversation before you join: open horseshoe or closed pair? Join an open one, listen for a minute, then add to the current topic.",
+    "prompt": "How did joining feel, and how did the group respond?"
+  },
   "video": {
     "id": "-k0p-DYYZKU",
     "title": "The secret to making new friends as an adult",

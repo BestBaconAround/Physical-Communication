@@ -60,3 +60,54 @@ create trigger progress_keep_best
   for each row execute function public.progress_keep_best();
 
 grant select, insert, update, delete on public.progress to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Practice items: spaced-review schedule, mission notes and drill scores.
+-- One row per item. Added with the Practice page; safe to run again.
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.user_items (
+  user_id    uuid        not null references auth.users (id) on delete cascade,
+  kind       text        not null check (kind in ('review', 'mission', 'drill')),
+  item_id    text        not null check (char_length(item_id) between 1 and 120),
+  data       jsonb       not null default '{}'::jsonb check (jsonb_typeof(data) = 'object' and pg_column_size(data) <= 4096),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, kind, item_id)
+);
+
+alter table public.user_items enable row level security;
+
+drop policy if exists "Read own items"   on public.user_items;
+drop policy if exists "Insert own items" on public.user_items;
+drop policy if exists "Update own items" on public.user_items;
+drop policy if exists "Delete own items" on public.user_items;
+
+create policy "Read own items" on public.user_items
+  for select to authenticated using ((select auth.uid()) = user_id);
+create policy "Insert own items" on public.user_items
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "Update own items" on public.user_items
+  for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "Delete own items" on public.user_items
+  for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- The newest copy of each item wins, so an older device can't overwrite newer answers or notes.
+create or replace function public.user_items_keep_newest()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.updated_at < old.updated_at then
+    return old;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists user_items_keep_newest on public.user_items;
+create trigger user_items_keep_newest
+  before update on public.user_items
+  for each row execute function public.user_items_keep_newest();
+
+grant select, insert, update, delete on public.user_items to authenticated;

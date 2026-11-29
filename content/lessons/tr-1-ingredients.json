@@ -46,6 +46,11 @@
     "Lead with warmth, then show competence.",
     "Trust grows through small kept promises and can be lost quickly, so be consistent."
   ],
+  "mission": {
+    "title": "Keep one small promise",
+    "task": "Make one small, specific promise today, like “I'll send you that link by 5,” and keep it exactly. Small kept promises are how trust gets built.",
+    "prompt": "What did you promise, and did you keep it to the letter?"
+  },
   "video": {
     "id": "pVeq-0dIqpk",
     "title": "How to build (and rebuild) trust",

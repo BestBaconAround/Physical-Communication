@@ -51,6 +51,11 @@
     "Climb the stairway: listen, empathize, build rapport, and only then try to influence.",
     "Watch for elicitation: correcting someone's “wrong guess” is a common way people leak information."
   ],
+  "mission": {
+    "title": "Listen before you add",
+    "task": "In your next conversation, don't share your own story until you've asked two follow-up questions and summed up what they said in one sentence (“So the move was harder than you expected?”).",
+    "prompt": "How did they react when you summed them up?"
+  },
   "video": {
     "id": "HsSi9vKkl7s",
     "title": "Establishing rapport in interviews",

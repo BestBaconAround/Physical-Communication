@@ -52,6 +52,11 @@
     "Self-soothing touches tend to rise with stress. Look for a spike right after a topic.",
     "A felt smile reaches the eyes, but eye crinkles can be faked too. Use it as one clue."
   ],
+  "mission": {
+    "title": "Run the comfort meter",
+    "task": "During one conversation today, notice comfort (leaning in, loose shoulders, smiles that reach the eyes) and discomfort (self-touching, leaning away, feet turned away). Don't draw conclusions. Just notice which topic came right before each shift.",
+    "prompt": "Which topic came right before a shift?"
+  },
   "video": {
     "id": "4jwUXV4QaTw",
     "title": "Former FBI Agent Explains How to Read Body Language",

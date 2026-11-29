@@ -2,17 +2,19 @@
 // Loads only when js/config.js has a URL and anon key.
 
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
-import { getProgress, mergeRemote, onProgress } from "./store.js";
+import { getProgress, mergeRemote, onProgress, itemRows, itemRow, mergeRemoteItems } from "./store.js";
 
 let client = null;
 let session = null;
 const listeners = new Set();
 let lastSync = null;
 let lastError = null;
+// True when the user_items table (reviews, missions, drills) hasn't been created in Supabase yet.
+let itemsMissing = false;
 
 export const isConfigured = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 export const getSession = () => session;
-export const getStatus = () => ({ configured: isConfigured(), session, lastSync, lastError });
+export const getStatus = () => ({ configured: isConfigured(), session, lastSync, lastError, itemsMissing });
 export const onAuth = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 const emit = () => listeners.forEach((fn) => fn(getStatus()));
 
@@ -62,7 +64,10 @@ export async function initSync() {
     });
 
     onProgress((evt) => {
-      if (session && evt.type === "lesson") pushLessons([evt.id]);
+      if (!session) return;
+      if (evt.type === "lesson") pushLessons([evt.id]);
+      if (evt.type === "item") queueItem(evt.kind, evt.id);
+      if (evt.type === "items") evt.ids.forEach((id) => queueItem(evt.kind, id));
     });
 
     if (hadAuthResult) {
@@ -112,6 +117,7 @@ export async function syncNow() {
     if (error) throw error;
     mergeRemote(data || []);
     await pushLessons(Object.keys(getProgress().lessons));
+    await syncItems();
     lastSync = new Date();
     lastError = null;
   } catch (err) {
@@ -144,4 +150,62 @@ async function pushLessons(ids) {
     lastError = null;
   }
   emit();
+}
+
+/* ------------------------------------------------------------------ reviews, missions, drills */
+
+const isMissingTable = (error) =>
+  error && (error.code === "42P01" || error.code === "PGRST205" || /user_items/.test(error.message || ""));
+
+/** Pull user_items, keep the newer copy of each, then push anything this device has that's newer. */
+async function syncItems() {
+  if (!client || !session) return;
+  const { data, error } = await client.from("user_items").select("kind, item_id, data, updated_at");
+  if (error) {
+    if (isMissingTable(error)) { itemsMissing = true; return; }
+    throw error;
+  }
+  itemsMissing = false;
+  mergeRemoteItems(data || []);
+  const remote = new Map((data || []).map((r) => [`${r.kind}|${r.item_id}`, new Date(r.updated_at).toISOString()]));
+  const rows = itemRows().filter((r) => {
+    const at = remote.get(`${r.kind}|${r.item_id}`);
+    return !at || r.updated_at > at;
+  });
+  const err = await pushItemRows(rows);
+  if (err) throw err;
+}
+
+let pending = new Map();
+let timer = null;
+
+/** Batch item changes made close together (like answering a quiz) into one request. */
+function queueItem(kind, id) {
+  if (itemsMissing) return;
+  pending.set(`${kind}|${id}`, [kind, id]);
+  clearTimeout(timer);
+  timer = setTimeout(flushItems, 800);
+}
+
+async function flushItems() {
+  const batch = [...pending.values()];
+  pending = new Map();
+  const rows = batch.map(([kind, id]) => itemRow(kind, id)).filter(Boolean);
+  await pushItemRows(rows);
+  emit();
+}
+
+async function pushItemRows(rows) {
+  if (!client || !session || !rows.length) return;
+  for (let i = 0; i < rows.length; i += 200) {
+    const chunk = rows.slice(i, i + 200).map((r) => ({ ...r, user_id: session.user.id }));
+    const { error } = await client.from("user_items").upsert(chunk, { onConflict: "user_id,kind,item_id" });
+    if (error) {
+      if (isMissingTable(error)) { itemsMissing = true; return; }
+      lastError = error.message;
+      return error;
+    }
+  }
+  lastSync = new Date();
+  return null;
 }

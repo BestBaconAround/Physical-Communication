@@ -45,6 +45,11 @@
     "If someone can act on the truth, they usually want it. Tell them kindly.",
     "Kind truths often beat white lies: find something true and helpful to say."
   ],
+  "mission": {
+    "title": "Try a kind truth",
+    "task": "Notice one moment where you'd normally tell a white lie (“I love it,” “I'm fine,” “No worries”). If the person could act on the truth, try a kind, honest version instead.",
+    "prompt": "What did you say instead, and how did it land?"
+  },
   "video": {
     "id": "XBmJay_qdNc",
     "title": "RSA Animate: The Truth About Dishonesty",

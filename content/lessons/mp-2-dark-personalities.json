@@ -41,6 +41,11 @@
     "Red flags: no remorse, constant blame, shifting stories, cruelty to people with less power, and pity plays.",
     "You don't need a diagnosis to protect yourself. Trust actions, set boundaries, share less and get support."
   ],
+  "mission": {
+    "title": "Actions over words",
+    "task": "Pick someone whose charm you've noticed. Over the next week, quietly watch how they treat people who can't do anything for them, like servers or junior staff. This is about noticing patterns, not diagnosing anyone.",
+    "prompt": "What pattern did you notice, if any?"
+  },
   "video": {
     "id": "xYemnKEKx0c",
     "title": "Strange answers to the psychopath test",

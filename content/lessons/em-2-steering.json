@@ -50,6 +50,11 @@
     "Reappraisal (“what else could this mean?”) usually works better than suppressing.",
     "Quick resets: name the feeling, call nerves “excitement,” and take a physiological sigh."
   ],
+  "mission": {
+    "title": "Use one reset",
+    "task": "The next time you feel nerves or irritation rising, try one reset from the lesson: a physiological sigh (two breaths in through the nose, one long breath out) or the question “What else could this mean?”",
+    "prompt": "Which reset did you use, and did it help?"
+  },
   "video": {
     "id": "rBdhqBGqiMc",
     "title": "Reduce Anxiety & Stress with the Physiological Sigh",

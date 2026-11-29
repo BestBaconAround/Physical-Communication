@@ -20,9 +20,11 @@ https://bestbaconaround.github.io/Physical-Communication/
 
 If the run went before Pages was turned on, open **Actions** > **Deploy site to GitHub Pages** > **Run workflow**.
 
-## 3. Create the progress table (done)
+## 3. Create the progress tables
 
 Supabase > **SQL Editor** > **New query** > paste all of `supabase/schema.sql` > **Run**.
+
+It's safe to run again: it only adds what's missing. Run it again after updates that add tables, such as the `user_items` table that syncs your daily review schedule, drill scores and mission notes. Until it's there, those stay on the device you used.
 
 ## 4. Tell Supabase where the site lives
 
