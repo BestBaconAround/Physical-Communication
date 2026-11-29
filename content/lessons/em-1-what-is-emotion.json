@@ -5,7 +5,15 @@
   "cards": [
     {
       "heading": "More than a feeling",
-      "body": "Most researchers describe an emotion as a **package** that unfolds in seconds:\n\n- an **appraisal**: your brain's quick judgment of what's happening and what it means for you\n- **body changes**: heart rate, breathing, muscle tension\n- a **feeling** you're aware of\n- an **urge to act**: approach, attack, flee, hide\n- often an **expression** on your face or in your voice\n\nEmotions are short. **Moods** last hours or days and are vaguer, with no clear trigger."
+      "body": "Most researchers describe an emotion as a **package** that unfolds in seconds:\n\n- an **appraisal**: your brain's quick judgment of what's happening and what it means for you\n- **body changes**: heart rate, breathing, muscle tension\n- a **feeling** you're aware of\n- an **urge to act**: approach, attack, flee, hide\n- often an **expression** on your face or in your voice\n\nEmotions are short. **Moods** last hours or days and are vaguer, with no clear trigger.",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1584598788860-2695a3a6c874?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "A man rests his chin on his hand, deep in thought.",
+        "caption": "Is he worried, bored or just concentrating? The face alone can't tell you.",
+        "credit": "Photo: Kazi Mizan / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/man-in-gray-and-white-checkered-dress-shirt-0G2ZxV31kk4",
+        "license": "Unsplash License"
+      }
     },
     {
       "heading": "What emotions are for",

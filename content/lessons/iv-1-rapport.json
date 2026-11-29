@@ -5,7 +5,15 @@
   "cards": [
     {
       "heading": "What the professionals learned",
-      "body": "Movies show interrogators shouting and threatening. The research says that's the wrong approach.\n\nIn 2009 the US created the **High-Value Detainee Interrogation Group** (HIG), a joint effort of the FBI, CIA and Department of Defense, and funded research on what actually works. The consistent answer: **rapport-based, respectful interviewing** gets more and better information than pressure.\n\nA study of real UK counter-terrorism interviews found that rapport-based approaches drew out more useful information, while hostile tactics drew out less (Alison et al., 2013)."
+      "body": "Movies show interrogators shouting and threatening. The research says that's the wrong approach.\n\nIn 2009 the US created the **High-Value Detainee Interrogation Group** (HIG), a joint effort of the FBI, CIA and Department of Defense, and funded research on what actually works. The consistent answer: **rapport-based, respectful interviewing** gets more and better information than pressure.\n\nA study of real UK counter-terrorism interviews found that rapport-based approaches drew out more useful information, while hostile tactics drew out less (Alison et al., 2013).",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1758691737278-3af15b37af48?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "A man and a woman talk calmly across a desk in a bright office.",
+        "caption": "Calm, curious questioning gets more truth than pressure does.",
+        "credit": "Photo: Vitaly Gariev / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/two-colleagues-discussing-work-in-a-modern-office-E3TJIo5E9Gg",
+        "license": "Unsplash License"
+      }
     },
     {
       "heading": "The stairway",
@@ -43,6 +51,14 @@
     "Climb the stairway: listen, empathize, build rapport, and only then try to influence.",
     "Watch for elicitation: correcting someone's “wrong guess” is a common way people leak information."
   ],
+  "video": {
+    "id": "HsSi9vKkl7s",
+    "title": "Establishing rapport in interviews",
+    "channel": "Police Science Dr",
+    "speaker": "Prof. Laurence Alison",
+    "duration": "58 min",
+    "note": "A long talk from the researcher behind the rapport studies in this lesson, which used real recordings of terrorism-suspect interviews. Skim the first 15 minutes if you're short on time."
+  },
   "quiz": [
     {
       "type": "mc",

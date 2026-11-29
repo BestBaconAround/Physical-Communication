@@ -5,7 +5,15 @@
   "cards": [
     {
       "heading": "What manipulation is",
-      "body": "Influence is normal. You persuade people with honest reasons all the time. **Manipulation** is influence that works by going *around* your judgment: exploiting emotions, hiding the real goal, or piling on pressure so you act against your own interests.\n\nThe goal of this lesson is to spot the tactics fast, so you can slow down and decide clearly."
+      "body": "Influence is normal. You persuade people with honest reasons all the time. **Manipulation** is influence that works by going *around* your judgment: exploiting emotions, hiding the real goal, or piling on pressure so you act against your own interests.\n\nThe goal of this lesson is to spot the tactics fast, so you can slow down and decide clearly.",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1626447269096-f8665509589c?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "A man and a woman point at each other during an argument.",
+        "caption": "Manipulation often feels like confusion or pressure more than open conflict.",
+        "credit": "Photo: Afif Ramdhasuma / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/man-and-woman-pointing-fingers-mv38TB_Ljj8",
+        "license": "Unsplash License"
+      }
     },
     {
       "heading": "Charm and pressure",
@@ -34,6 +42,14 @@
     "Know the names: love bombing, foot-in-the-door, false urgency, guilt-tripping, gaslighting, DARVO.",
     "Your best defense is time: slow down, check the facts and see how they handle a “no.”"
   ],
+  "video": {
+    "id": "cFdCzN7RYbw",
+    "title": "Science of Persuasion",
+    "channel": "Team Cialdini",
+    "speaker": "Robert Cialdini",
+    "duration": "12 min",
+    "note": "The six classic levers of influence. Learn them so you notice when someone pulls them on you."
+  },
   "quiz": [
     {
       "type": "scenario",
