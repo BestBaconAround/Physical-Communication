@@ -5,7 +5,15 @@
   "cards": [
     {
       "heading": "First impressions form fast",
-      "body": "People make trustworthiness judgments from a face shown for just a **tenth of a second** (Willis & Todorov, 2006). Students' ratings of teachers from **silent 30-second video clips** predicted the teachers' end-of-term evaluations (Ambady & Rosenthal, 1993).\n\nFast doesn't mean accurate, but first impressions stick. Get the basics right: stand or sit tall but relaxed, face people squarely, keep your hands visible, smile for real when you greet, and hold steady eye contact without staring."
+      "body": "People make trustworthiness judgments from a face shown for just a **tenth of a second** (Willis & Todorov, 2006). Students' ratings of teachers from **silent 30-second video clips** predicted the teachers' end-of-term evaluations (Ambady & Rosenthal, 1993).\n\nFast doesn't mean accurate, but first impressions stick. Get the basics right: stand or sit tall but relaxed, face people squarely, keep your hands visible, smile for real when you greet, and hold steady eye contact without staring.",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1622675363311-3e1904dc1885?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "Colleagues with laptops listen to someone speaking in a meeting room.",
+        "caption": "People size each other up within seconds of a meeting starting.",
+        "credit": "Photo: Mapbox / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/four-people-all-on-laptops-two-men-and-two-women-listen-to-person-talking-in-a-board-meeting-ZT5v0puBjZI",
+        "license": "Unsplash License"
+      }
     },
     {
       "heading": "The power-pose myth",
@@ -42,6 +50,14 @@
     "Power poses don't change your hormones. Preparation does more.",
     "Know the playbook (the flinch, strategic silence, staging, false deadlines), then pause and hold your ground."
   ],
+  "video": {
+    "id": "tYv44wQYePg",
+    "title": "How to win a negotiation, with former FBI hostage chief Chris Voss",
+    "channel": "Big Think",
+    "speaker": "Chris Voss",
+    "duration": "7 min",
+    "note": "Voss led FBI international kidnapping negotiations. Watch for how much of his method is listening and labeling, not posturing."
+  },
   "quiz": [
     {
       "type": "truefalse",

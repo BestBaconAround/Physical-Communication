@@ -15,6 +15,14 @@
     {
       "heading": "The eye-contact myth",
       "body": "In a survey across 58 countries, the most common belief about liars was that they **avoid eye contact** (Global Deception Research Team, 2006). A major review of 158 possible cues found that gaze aversion isn't related to lying at all (DePaulo et al., 2003).\n\nSkilled liars know the stereotype, so they hold your gaze.",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1767022352289-ad0edd2c357e?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "Close-up of a woman in large glasses looking straight at the camera.",
+        "caption": "Steady eye contact proves nothing either way.",
+        "credit": "Photo: Brooke Balentine / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/close-up-of-a-woman-wearing-large-glasses-Ieyi9hGuuC8",
+        "license": "Unsplash License"
+      },
       "callout": {
         "kind": "myth",
         "body": "**Myth:** “Liars look up and to the right.”\n\n**Fact:** Researchers tested this directly and found no link between eye direction and lying (Wiseman et al., 2012)."
@@ -43,6 +51,14 @@
     "Eye contact, fidgeting and looking up to the right don't reliably reveal lies.",
     "Nervous honest people can look guilty and calm liars can look honest, so beware false accusations."
   ],
+  "video": {
+    "id": "Hgr1Wv8mwh8",
+    "title": "Talking to Strangers: what we should know about the people we don't know",
+    "channel": "How To Academy",
+    "speaker": "Malcolm Gladwell",
+    "duration": "21 min",
+    "note": "Gladwell popularises Tim Levine's truth-default research: why we believe people, and why that's usually the right call."
+  },
   "quiz": [
     {
       "type": "mc",

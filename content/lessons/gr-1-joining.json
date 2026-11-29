@@ -14,7 +14,15 @@
     },
     {
       "heading": "Listen first, then add",
-      "body": "Newcomers who charge in with their own topic come across as pushy. Listen first, follow the current topic, and add to it.\n\nThen ask **follow-up questions**. In studies of conversations and speed dates, people who asked more questions, especially follow-ups, were liked more (Huang et al., 2017). On speed dates, they got more second dates."
+      "body": "Newcomers who charge in with their own topic come across as pushy. Listen first, follow the current topic, and add to it.\n\nThen ask **follow-up questions**. In studies of conversations and speed dates, people who asked more questions, especially follow-ups, were liked more (Huang et al., 2017). On speed dates, they got more second dates.",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1582298537624-c6a00f906e51?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "Five friends chat and laugh around a wooden table with coffee.",
+        "caption": "Tune in to the group's rhythm before you add your own story.",
+        "credit": "Photo: Toa Heftiba / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/3-women-and-2-men-sitting-on-brown-wooden-table-0baDgWmslZ8",
+        "license": "Unsplash License"
+      }
     },
     {
       "heading": "They like you more than you think",
@@ -38,6 +46,14 @@
     "Ask follow-up questions. People like you more than you think.",
     "Familiarity, names, credit and real help win groups over. Desperation doesn't."
   ],
+  "video": {
+    "id": "-k0p-DYYZKU",
+    "title": "The secret to making new friends as an adult",
+    "channel": "TED",
+    "speaker": "Marisa G. Franco",
+    "duration": "32 min",
+    "note": "A psychologist on why people like us more than we assume, and how to act on that."
+  },
   "quiz": [
     {
       "type": "spot",

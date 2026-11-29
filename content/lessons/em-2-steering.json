@@ -31,6 +31,14 @@
     {
       "heading": "The physiological sigh",
       "body": "The fastest body-based reset: take **two inhales through the nose**, the second a short top-up, then a **long, slow exhale through the mouth**.\n\nIn a 2023 Stanford study, five minutes a day of this “cyclic sighing” improved mood and lowered anxiety, and it did more for mood than mindfulness meditation did (Balban et al., 2023).",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1610560454932-5209addcf8cc?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "A man tilts his head back and breathes in by the sea.",
+        "caption": "A slow breath out is one of the quickest ways to settle your body.",
+        "credit": "Photo: arya beikzadeh / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/man-in-black-hoodie-looking-at-the-sea-during-daytime-7CtNCXTFhMc",
+        "license": "Unsplash License"
+      },
       "callout": {
         "kind": "try",
         "body": "Do three physiological sighs right now. Notice how your shoulders feel afterward."

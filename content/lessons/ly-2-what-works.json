@@ -9,7 +9,15 @@
     },
     {
       "heading": "1. Ask open questions and let them talk",
-      "body": "Start wide: “Tell me everything about last night, from when you left work.” Then stay quiet and let them fill the space.\n\nPeople telling the truth usually offer rich, **checkable** detail: names, places, times, people who could confirm it. Liars tend to stay vague, especially about things you could check. Researchers built a method around this called the **Verifiability Approach** (Nahari, Vrij and colleagues).\n\nFollow up with: “Who else was there?” and “How could I check that?”"
+      "body": "Start wide: “Tell me everything about last night, from when you left work.” Then stay quiet and let them fill the space.\n\nPeople telling the truth usually offer rich, **checkable** detail: names, places, times, people who could confirm it. Liars tend to stay vague, especially about things you could check. Researchers built a method around this called the **Verifiability Approach** (Nahari, Vrij and colleagues).\n\nFollow up with: “Who else was there?” and “How could I check that?”",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1713942590288-1468a2d88ee4?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "A man explains something with open hands while a woman listens at a café table.",
+        "caption": "Let them talk. Detail and checkable facts are where the truth shows.",
+        "credit": "Photo: Vitaly Gariev / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/a-man-sitting-at-a-table-talking-to-a-woman-yrSta3T5GDs",
+        "license": "Unsplash License"
+      }
     },
     {
       "heading": "2. Ask what they didn't prepare for",
@@ -37,6 +45,14 @@
     "Open questions, unexpected questions and requests for checkable details make lies harder to keep up.",
     "Hold back what you know, let them tell their story, then compare it with the facts."
   ],
+  "video": {
+    "id": "oPnnROXJ6Zk",
+    "title": "Renowned deception researcher Aldert Vrij on how to spot lies",
+    "channel": "People Who Read People",
+    "speaker": "Aldert Vrij",
+    "duration": "56 min",
+    "note": "An interview with one of the world's leading lie-detection researchers. He explains the question-based methods from this lesson in his own words."
+  },
   "quiz": [
     {
       "type": "scenario",

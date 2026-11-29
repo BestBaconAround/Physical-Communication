@@ -5,7 +5,15 @@
   "cards": [
     {
       "heading": "The Dark Triad",
-      "body": "Psychologists Delroy Paulhus and Kevin Williams (2002) described three overlapping traits:\n\n- **Narcissism**: grandiosity, entitlement and a hunger for admiration.\n- **Machiavellianism**: cynical, calculated manipulation. The ends justify the means.\n- **Psychopathy**: impulsivity, thrill-seeking, and low empathy and remorse.\n\nThese are **traits on a spectrum**. Everyone has a little of each. Only at the far end do they turn into dangerous patterns."
+      "body": "Psychologists Delroy Paulhus and Kevin Williams (2002) described three overlapping traits:\n\n- **Narcissism**: grandiosity, entitlement and a hunger for admiration.\n- **Machiavellianism**: cynical, calculated manipulation. The ends justify the means.\n- **Psychopathy**: impulsivity, thrill-seeking, and low empathy and remorse.\n\nThese are **traits on a spectrum**. Everyone has a little of each. Only at the far end do they turn into dangerous patterns.",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1580411402629-e0cdf76f3d3b?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "A smiling man in a pinstripe suit and tie.",
+        "caption": "Charm is not a warning sign by itself. Patterns over time are.",
+        "credit": "Photo: Gregory Gill / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/man-in-black-and-white-pinstripe-suit-jacket-smiling-4Bf5LNEPqZ0",
+        "license": "Unsplash License"
+      }
     },
     {
       "heading": "What about “sociopaths”?",

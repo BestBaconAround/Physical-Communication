@@ -84,5 +84,78 @@
       "lessons": ["mp-1-tactics", "mp-2-dark-personalities"]
     }
   ],
-  "photos": []
+  "photos": [
+    {
+      "description": "The three rules: baseline, clusters, context: Two men talk across a table in a sunlit office",
+      "url": "https://unsplash.com/photos/two-men-talking-W3Jl3jREpDY",
+      "author": "LinkedIn Sales Solutions",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "Body language at the table: Colleagues with laptops listen to someone speaking in a meeting room",
+      "url": "https://unsplash.com/photos/four-people-all-on-laptops-two-men-and-two-women-listen-to-person-talking-in-a-board-meeting-ZT5v0puBjZI",
+      "author": "Mapbox",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "What an emotion is: A man rests his chin on his hand, deep in thought",
+      "url": "https://unsplash.com/photos/man-in-gray-and-white-checkered-dress-shirt-0G2ZxV31kk4",
+      "author": "Kazi Mizan",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "Steering your emotions: A man tilts his head back and breathes in by the sea",
+      "url": "https://unsplash.com/photos/man-in-black-hoodie-looking-at-the-sea-during-daytime-7CtNCXTFhMc",
+      "author": "arya beikzadeh",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "Joining a group and being liked: Five friends chat and laugh around a wooden table with coffee",
+      "url": "https://unsplash.com/photos/3-women-and-2-men-sitting-on-brown-wooden-table-0baDgWmslZ8",
+      "author": "Toa Heftiba",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "Rapport beats pressure: A man and a woman talk calmly across a desk in a bright office",
+      "url": "https://unsplash.com/photos/two-colleagues-discussing-work-in-a-modern-office-E3TJIo5E9Gg",
+      "author": "Vitaly Gariev",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "Why your gut is a coin flip: Close-up of a woman in large glasses looking straight at the camera",
+      "url": "https://unsplash.com/photos/close-up-of-a-woman-wearing-large-glasses-Ieyi9hGuuC8",
+      "author": "Brooke Balentine",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "Methods that actually work: A man explains something with open hands while a woman listens at a café table",
+      "url": "https://unsplash.com/photos/a-man-sitting-at-a-table-talking-to-a-woman-yrSta3T5GDs",
+      "author": "Vitaly Gariev",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "Common manipulation tactics: A man and a woman point at each other during an argument",
+      "url": "https://unsplash.com/photos/man-and-woman-pointing-fingers-mv38TB_Ljj8",
+      "author": "Afif Ramdhasuma",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "Dark personalities: spot them, protect yourself: A smiling man in a pinstripe suit and tie",
+      "url": "https://unsplash.com/photos/man-in-black-and-white-pinstripe-suit-jacket-smiling-4Bf5LNEPqZ0",
+      "author": "Gregory Gill",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "The three ingredients of trust: Two businessmen smile and shake hands across a table",
+      "url": "https://unsplash.com/photos/two-professionals-shaking-hands-across-a-table-jEpZNyFSQwQ",
+      "author": "Vitaly Gariev",
+      "license": "Unsplash License"
+    },
+    {
+      "description": "The everyday lies we all tell: Friends laugh around a dinner table with food and drinks",
+      "url": "https://unsplash.com/photos/a-group-of-people-sitting-around-a-table-with-food-and-drinks-jlXtAvGx_hg",
+      "author": "OurWhisky Foundation",
+      "license": "Unsplash License"
+    }
+  ]
 }

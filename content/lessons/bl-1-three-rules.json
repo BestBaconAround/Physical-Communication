@@ -6,6 +6,14 @@
     {
       "heading": "Why most body-language advice fails",
       "body": "Popular advice treats gestures like a dictionary: crossed arms mean *defensive*, touching your nose means *lying*. Real people don't work that way.\n\nA gesture can come from an emotion, but it can also come from habit, comfort, a cold room, a sore back or a chair with no armrests. People who read others well rely on three rules instead: **baseline**, **clusters** and **context**.",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1507537362848-9c7e70b7b5c1?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "Two men talk across a table in a sunlit office.",
+        "caption": "Same posture, many possible meanings. Rules beat a gesture dictionary.",
+        "credit": "Photo: LinkedIn Sales Solutions / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/two-men-talking-W3Jl3jREpDY",
+        "license": "Unsplash License"
+      },
       "callout": {
         "kind": "myth",
         "body": "**Myth:** “93% of communication is nonverbal.”\n\n**Fact:** That number comes from two small 1967 lab studies where people heard single words like “dear” or “brute” in different tones of voice. Albert Mehrabian, who ran them, has said the figures only apply to feelings and attitudes when words and tone clash. Words matter a lot."
@@ -51,6 +59,14 @@
     "One cue is noise. A cluster of changes at the same moment is a signal.",
     "Context explains most cues. A change is a reason to ask, not proof."
   ],
+  "video": {
+    "id": "mJLROKV2SzU",
+    "title": "How emotions work",
+    "channel": "Big Think",
+    "speaker": "Lisa Feldman Barrett",
+    "duration": "9 min",
+    "note": "A Northeastern University neuroscientist explains why the same face or gesture can mean different things. It's the science behind the context rule."
+  },
   "quiz": [
     {
       "type": "mc",

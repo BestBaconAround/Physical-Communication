@@ -14,7 +14,15 @@
     },
     {
       "heading": "Warmth first, then competence",
-      "body": "Social psychologists find we size people up on two dimensions: **warmth** and **competence**. And warmth gets judged first. “Friend or foe?” comes before “Capable?” (Fiske, Cuddy & Glick, 2007).\n\nIn practice: when you meet someone, show interest and goodwill before you show off. In sales or negotiation, start by understanding their problem before you pitch your solution."
+      "body": "Social psychologists find we size people up on two dimensions: **warmth** and **competence**. And warmth gets judged first. “Friend or foe?” comes before “Capable?” (Fiske, Cuddy & Glick, 2007).\n\nIn practice: when you meet someone, show interest and goodwill before you show off. In sales or negotiation, start by understanding their problem before you pitch your solution.",
+      "figure": {
+        "src": "https://images.unsplash.com/photo-1758518730384-be3d205838e8?auto=format&fit=crop&w=1000&h=625&q=75",
+        "alt": "Two businessmen smile and shake hands across a table.",
+        "caption": "Warmth gets noticed first; competence matters once it's there.",
+        "credit": "Photo: Vitaly Gariev / Unsplash",
+        "creditUrl": "https://unsplash.com/photos/two-professionals-shaking-hands-across-a-table-jEpZNyFSQwQ",
+        "license": "Unsplash License"
+      }
     },
     {
       "heading": "Built in drops, lost in buckets",
@@ -38,6 +46,14 @@
     "Lead with warmth, then show competence.",
     "Trust grows through small kept promises and can be lost quickly, so be consistent."
   ],
+  "video": {
+    "id": "pVeq-0dIqpk",
+    "title": "How to build (and rebuild) trust",
+    "channel": "TED",
+    "speaker": "Frances Frei",
+    "duration": "15 min",
+    "note": "A Harvard Business School professor breaks trust into authenticity, logic and empathy."
+  },
   "quiz": [
     {
       "type": "mc",
