@@ -59,6 +59,11 @@
     "One cue is noise. A cluster of changes at the same moment is a signal.",
     "Context explains most cues. A change is a reason to ask, not proof."
   ],
+  "mission": {
+    "title": "Find someone's baseline",
+    "task": "In your next relaxed conversation (dinner, a call, a coffee), spend the first two minutes just noticing the other person's normal: how fast they talk, how much they move their hands, where they look. Then watch for one moment that breaks the pattern, and notice what was said just before it.",
+    "prompt": "What was their normal, and what changed?"
+  },
   "video": {
     "id": "mJLROKV2SzU",
     "title": "How emotions work",

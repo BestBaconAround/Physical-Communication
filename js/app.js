@@ -1,9 +1,13 @@
 // Reading People — app shell, router and views.
-import { getProgress, isDone, lessonProgress, recordQuiz, recordCard, recordQuizStep, lastStartedLesson, onProgress, resetLocal } from "./store.js";
+import {
+  getProgress, isDone, lessonProgress, recordQuiz, recordCard, recordQuizStep, lastStartedLesson, onProgress, resetLocal,
+  recordAnswer, seedReviews, dueReviews, nextReviewDate, reviewedToday, today, addDays,
+  mission, saveMission, drillStats, recordDrill,
+} from "./store.js";
 import * as sync from "./sync.js";
 
 const main = document.getElementById("main");
-const course = { modules: [], lessons: new Map(), photos: [] };
+const course = { modules: [], lessons: new Map(), photos: [], drills: [] };
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -39,6 +43,8 @@ const ICONS = {
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/>',
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
   alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.9-3.9L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.9L21 15"/><path d="M21 20v-5h-5"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.eye}</svg>`;
 const chev = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -134,6 +140,18 @@ function dailyRefresher() {
   </aside>`;
 }
 
+/** Today's practice on the home page: the review, and the mission to try next. Hidden until a lesson is done. */
+function todayStrip() {
+  const s = reviewStatus();
+  if (!s.deck) return "";
+  const active = activeMissionId();
+  return `<div class="section-title"><h2>Today</h2><a class="small" href="#/practice">All practice</a></div>
+    <div class="today">
+      ${reviewCardHtml(s)}
+      ${active ? missionCard(active, { compact: true }) : ""}
+    </div>`;
+}
+
 /* ------------------------------------------------------------------ views */
 
 function viewHome() {
@@ -174,6 +192,7 @@ function viewHome() {
         </div>
       </div>
     </section>
+    ${todayStrip()}
     ${dailyRefresher()}
     <div class="section-title"><h2>Modules</h2><span class="muted small">v1 · starter lessons</span></div>
     <ul class="modules">${modules}</ul>
@@ -233,6 +252,7 @@ function viewLesson(id, cardIndex) {
       <ul class="takeaways">${l.takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       <p class="muted">Next: a ${l.quiz.length}-question quiz. It takes about a minute.</p>
     </article>
+    ${l.mission ? `<aside class="refresher mission-teaser"><p class="eyebrow">Your real-world mission</p><p><strong>${esc(l.mission.title)}.</strong> ${esc(l.mission.task)}</p><p class="refresher__from">It unlocks on your Practice page when you finish the quiz.</p></aside>` : ""}
     ${videoHtml(l.video)}`;
   }
 
@@ -251,133 +271,397 @@ function viewLesson(id, cardIndex) {
   `, l.title);
 }
 
-/* ------------------------------------------------------------------ quiz */
+/* ------------------------------------------------------------------ question engine */
 
-const TYPE_LABEL = { mc: "Multiple choice", scenario: "Scenario", spot: "Spot the cue", truefalse: "True or false" };
+const TYPE_LABEL = { mc: "Multiple choice", scenario: "Scenario", spot: "Spot the cue", truefalse: "True or false", baseline: "Baseline spotting" };
+
+function questionInner(q) {
+  let inner = "";
+  if (q.type === "scenario") inner += `<div class="scenario-box">${md(q.setup)}</div>`;
+  if (q.type === "baseline") inner += `<div class="scenario-box baseline-person"><p class="eyebrow">Their baseline</p>${md(q.setup)}</div>`;
+  if (q.image && q.type !== "spot") inner += figureHtml(q.image);
+  inner += `<p class="prompt">${esc(q.prompt)}</p>`;
+  if (q.type === "spot") {
+    inner += `<div class="spot" role="button" tabindex="0" aria-label="${esc(q.image.alt)}. Tap the cue.">
+      <img src="${esc(q.image.src)}" alt="${esc(q.image.alt)}"></div>
+      <p class="spot-hint">Tap the picture where you see it.</p>`;
+    if (q.image.credit) inner += `<p class="spot-hint">${esc(q.image.credit)}</p>`;
+  } else if (q.type === "baseline") {
+    inner += `<ol class="options timeline">${q.moments.map((m, k) => `<li><button class="option option--moment" data-k="${k}">
+      <span class="moment-t">${esc(m.t)}</span>
+      <span class="moment-body"><strong>${esc(m.topic)}</strong><span>${esc(m.cues)}</span></span></button></li>`).join("")}</ol>`;
+  } else {
+    const opts = q.type === "truefalse" ? ["True", "False"] : q.options;
+    inner += `<ul class="options">${opts.map((o, k) => `<li><button class="option" data-k="${k}"><span class="key">${String.fromCharCode(65 + k)}</span><span>${esc(o)}</span></button></li>`).join("")}</ul>`;
+  }
+  return inner;
+}
+
+/** Wire up answering. Calls onAnswer(correct, chosenIndex) once. */
+function wireQuestion(root, q, onAnswer) {
+  let answered = false;
+  if (q.type === "spot") {
+    const box = root.querySelector(".spot");
+    const handle = (xPct, yPct) => {
+      if (answered) return;
+      answered = true;
+      const h = q.hotspot;
+      const ok = xPct >= h.x && xPct <= h.x + h.w && yPct >= h.y && yPct <= h.y + h.h;
+      const mk = document.createElement("span");
+      mk.className = "spot-marker" + (ok ? " ok" : "");
+      mk.style.left = xPct + "%"; mk.style.top = yPct + "%";
+      box.appendChild(mk);
+      if (!ok) {
+        const z = document.createElement("span");
+        z.className = "spot-zone";
+        Object.assign(z.style, { left: h.x + "%", top: h.y + "%", width: h.w + "%", height: h.h + "%" });
+        box.appendChild(z);
+      }
+      box.classList.add("is-locked");
+      onAnswer(ok, null);
+    };
+    box.addEventListener("click", (e) => {
+      const r = box.getBoundingClientRect();
+      handle(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
+    });
+    box.addEventListener("keydown", (e) => {
+      // Keyboard users: Enter reveals the answer (counts as a miss).
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handle(-1, -1); }
+    });
+    return;
+  }
+  const correctK = q.type === "truefalse" ? (q.answer ? 0 : 1) : q.answer;
+  root.querySelectorAll(".option").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      const k = Number(btn.dataset.k);
+      root.querySelectorAll(".option").forEach((b) => {
+        const bk = Number(b.dataset.k);
+        b.disabled = true;
+        if (bk === correctK) b.classList.add("is-correct");
+        else if (bk === k) b.classList.add("is-wrong");
+        else b.classList.add("is-dim");
+      });
+      onAnswer(k === correctK, k);
+    });
+  });
+}
+
+/**
+ * Show a run of questions one at a time.
+ * opts: items, start, correct, label(i, q) for the top-right text, exitHref/exitLabel,
+ *       title, onAnswer(i, ok), onFinish(correct), afterFeedback(i, q) → extra HTML
+ */
+function runQuestions(opts) {
+  const st = { i: opts.start || 0, correct: opts.correct || 0 };
+  const n = opts.items.length;
+  const render = () => {
+    if (st.i >= n) return opts.onFinish(st.correct);
+    const q = opts.items[st.i];
+    const steps = opts.items.map((_, k) => `<span class="${k < st.i ? "on" : ""}"></span>`).join("");
+    setView(`
+      <div class="reader-top">
+        <div class="steps" aria-hidden="true">${steps}</div>
+        <div class="reader-meta"><span class="quiz-type">${esc(TYPE_LABEL[q.type] || "Question")}</span><span>${esc(opts.label ? opts.label(st.i, q) : `Question ${st.i + 1} of ${n}`)}</span></div>
+      </div>
+      <section class="quiz-q card">${questionInner(q)}<div class="fb-slot"></div></section>
+      <nav class="reader-nav" aria-label="Questions"><a class="btn btn--ghost" href="${esc(opts.exitHref)}">${esc(opts.exitLabel)}</a><button class="btn next-q" disabled>${st.i === n - 1 ? "See result" : "Next question"}</button></nav>
+    `, opts.title);
+    main.querySelector(".next-q").addEventListener("click", () => { st.i++; render(); });
+    wireQuestion(main.querySelector(".quiz-q"), q, (ok, chosen) => {
+      if (ok) st.correct++;
+      opts.onAnswer?.(st.i, ok, st.correct);
+      const why = q.why && chosen != null && q.why[chosen] ? q.why[chosen] : "";
+      const slot = main.querySelector(".fb-slot");
+      slot.innerHTML = `<div class="feedback ${ok ? "ok" : "no"}" role="status">
+        <h4>${ok ? "Correct" : "Not quite"}</h4>${why && !ok ? md(why) : ""}${md(q.explain)}</div>${opts.afterFeedback ? opts.afterFeedback(st.i, q, ok) : ""}`;
+      main.querySelector(".next-q").disabled = false;
+      setTimeout(() => slot.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+    });
+  };
+  render();
+}
+
+/* ------------------------------------------------------------------ lesson quiz */
+
+const qid = (lessonId, i) => `${lessonId}:${i}`;
 
 function viewQuiz(id, fresh = false) {
   const l = course.lessons.get(id);
   if (!l) return viewNotFound();
   const m = moduleOf(id);
-  const st = { i: 0, correct: 0, answered: false };
+  let start = 0, correct = 0;
   // Pick up a quiz you left partway through, unless you asked to retake it.
   const saved = lessonProgress(id);
   if (fresh) {
     if (saved?.quizAt) recordQuizStep(id, 0, 0);
   } else if (saved?.quizAt > 0 && saved.quizAt < l.quiz.length) {
-    st.i = saved.quizAt;
-    st.correct = Math.min(saved.quizCorrect || 0, saved.quizAt);
+    start = saved.quizAt;
+    correct = Math.min(saved.quizCorrect || 0, saved.quizAt);
   }
 
-  const render = () => {
-    if (st.i >= l.quiz.length) return renderResult();
-    const q = l.quiz[st.i];
-    st.answered = false;
-    const steps = l.quiz.map((_, k) => `<span class="${k < st.i ? "on" : ""}"></span>`).join("");
-    let inner = "";
-    if (q.type === "scenario") inner += `<div class="scenario-box">${md(q.setup)}</div>`;
-    if (q.image && q.type !== "spot") inner += figureHtml(q.image);
-    inner += `<p class="prompt">${esc(q.prompt)}</p>`;
-    if (q.type === "spot") {
-      inner += `<div class="spot" role="button" tabindex="0" aria-label="${esc(q.image.alt)}. Tap the cue.">
-        <img src="${esc(q.image.src)}" alt="${esc(q.image.alt)}"></div>
-        <p class="spot-hint">Tap the picture where you see it.</p>`;
-    } else {
-      const opts = q.type === "truefalse" ? ["True", "False"] : q.options;
-      inner += `<ul class="options">${opts.map((o, k) => `<li><button class="option" data-k="${k}"><span class="key">${String.fromCharCode(65 + k)}</span><span>${esc(o)}</span></button></li>`).join("")}</ul>`;
-    }
-    setView(`
-      <div class="reader-top">
-        <div class="steps" aria-hidden="true">${steps}</div>
-        <div class="reader-meta"><span class="quiz-type">${esc(TYPE_LABEL[q.type] || "Question")}</span><span>Question ${st.i + 1} of ${l.quiz.length}</span></div>
-      </div>
-      <section class="quiz-q card">${inner}<div class="fb-slot"></div></section>
-      <nav class="reader-nav" aria-label="Quiz"><a class="btn btn--ghost" href="#/lesson/${esc(id)}">Lesson</a><button class="btn next-q" disabled>${st.i === l.quiz.length - 1 ? "See result" : "Next question"}</button></nav>
-    `, `Quiz: ${l.title}`);
+  runQuestions({
+    items: l.quiz,
+    start, correct,
+    title: `Quiz: ${l.title}`,
+    exitHref: `#/lesson/${id}`, exitLabel: "Lesson",
+    onAnswer: (i, ok, soFar) => {
+      recordAnswer(qid(id, i), ok);
+      if (i + 1 < l.quiz.length) recordQuizStep(id, i + 1, soFar);
+    },
+    onFinish: (right) => {
+      const score = Math.round((right / l.quiz.length) * 100);
+      const prevBest = lessonProgress(id)?.bestScore ?? null;
+      recordQuiz(id, score);
+      const nextId = nextLessonId();
+      const verdict = score === 100 ? "Perfect." : score >= 70 ? "Nicely done." : "Good start. Your daily review will bring the missed ones back.";
+      setView(`
+        <section class="card result">
+          <p class="eyebrow">${esc(l.title)}</p>
+          <div class="score">${score}%</div>
+          <p class="lede">${right} of ${l.quiz.length} correct. ${verdict}</p>
+          ${prevBest != null && score > prevBest ? `<p class="pill pill--done">New best score</p>` : ""}
+          <div class="row">
+            <a class="btn btn--ghost" href="#/quiz/${esc(id)}?again=${Date.now()}">Retake quiz</a>
+            ${nextId ? `<a class="btn" href="#/lesson/${esc(nextId)}">Next lesson</a>` : `<a class="btn" href="#/">Back to course</a>`}
+          </div>
+          <p class="small muted" style="margin-top:16px"><a href="#/module/${esc(m.id)}">Back to ${esc(m.title)}</a></p>
+        </section>
+        ${missionCard(id)}
+      `, `Result: ${l.title}`);
+    },
+  });
+}
 
-    main.querySelector(".next-q").addEventListener("click", () => { st.i++; render(); });
+/* ------------------------------------------------------------------ spaced review */
 
-    if (q.type === "spot") {
-      const box = main.querySelector(".spot");
-      const handle = (xPct, yPct) => {
-        if (st.answered) return;
-        const h = q.hotspot;
-        const ok = xPct >= h.x && xPct <= h.x + h.w && yPct >= h.y && yPct <= h.y + h.h;
-        const mk = document.createElement("span");
-        mk.className = "spot-marker" + (ok ? " ok" : "");
-        mk.style.left = xPct + "%"; mk.style.top = yPct + "%";
-        box.appendChild(mk);
-        if (!ok) {
-          const z = document.createElement("span");
-          z.className = "spot-zone";
-          Object.assign(z.style, { left: h.x + "%", top: h.y + "%", width: h.w + "%", height: h.h + "%" });
-          box.appendChild(z);
-        }
-        box.classList.add("is-locked");
-        answer(ok, q);
-      };
-      box.addEventListener("click", (e) => {
-        const r = box.getBoundingClientRect();
-        handle(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
-      });
-      box.addEventListener("keydown", (e) => {
-        // Keyboard users: Enter reveals the answer (counts as a miss).
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handle(-1, -1); }
-      });
-    } else {
-      const correctK = q.type === "truefalse" ? (q.answer ? 0 : 1) : q.answer;
-      main.querySelectorAll(".option").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (st.answered) return;
-          const k = Number(btn.dataset.k);
-          main.querySelectorAll(".option").forEach((b) => {
-            const bk = Number(b.dataset.k);
-            b.disabled = true;
-            if (bk === correctK) b.classList.add("is-correct");
-            else if (bk === k) b.classList.add("is-wrong");
-            else b.classList.add("is-dim");
-          });
-          answer(k === correctK, q, k);
-        });
-      });
-    }
-  };
+const REVIEW_SIZE = 5;
 
-  const answer = (ok, q, chosen) => {
-    st.answered = true;
-    if (ok) st.correct++;
-    if (st.i + 1 < l.quiz.length) recordQuizStep(id, st.i + 1, st.correct);
-    const why = q.why && chosen != null && q.why[chosen] ? q.why[chosen] : "";
-    const slot = main.querySelector(".fb-slot");
-    slot.innerHTML = `<div class="feedback ${ok ? "ok" : "no"}" role="status">
-      <h4>${ok ? "Correct" : "Not quite"}</h4>${why && !ok ? md(why) : ""}${md(q.explain)}</div>`;
-    const nextBtn = main.querySelector(".next-q");
-    nextBtn.disabled = false;
-    setTimeout(() => slot.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
-  };
+function allQuestionIds() {
+  const ids = new Set();
+  for (const id of allLessonIds()) course.lessons.get(id).quiz.forEach((_, i) => ids.add(qid(id, i)));
+  return ids;
+}
 
-  const renderResult = () => {
-    const score = Math.round((st.correct / l.quiz.length) * 100);
-    const prevBest = lessonProgress(id)?.bestScore ?? null;
-    recordQuiz(id, score);
-    const nextId = nextLessonId();
-    const verdict = score === 100 ? "Perfect." : score >= 70 ? "Nicely done." : "Good start. A second pass will lock it in.";
-    setView(`
+function questionById(id) {
+  const cut = id.lastIndexOf(":");
+  const l = course.lessons.get(id.slice(0, cut));
+  return l?.quiz[Number(id.slice(cut + 1))] || null;
+}
+
+/** Lessons finished before spaced review existed get their questions added to the deck. */
+function seedFinishedLessons() {
+  for (const id of allLessonIds()) if (isDone(id)) seedReviews(id, course.lessons.get(id).quiz.length);
+}
+
+function niceDate(dateStr) {
+  if (!dateStr) return "";
+  const t = today();
+  if (dateStr <= t) return "today";
+  if (dateStr === addDays(t, 1)) return "tomorrow";
+  const [y, mo, d] = dateStr.split("-").map(Number);
+  return new Date(y, mo - 1, d).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+}
+
+function reviewStatus() {
+  const valid = allQuestionIds();
+  const due = dueReviews(valid);
+  return { valid, due, ready: Math.min(due.length, REVIEW_SIZE), next: nextReviewDate(valid), doneToday: reviewedToday(valid), deck: Object.keys(getProgress().reviews).filter((id) => valid.has(id)).length };
+}
+
+function viewReview() {
+  const s = reviewStatus();
+  if (!s.due.length) {
+    return setView(`
+      <a class="backlink" href="#/practice">${backArrow} Practice</a>
       <section class="card result">
-        <p class="eyebrow">${esc(l.title)}</p>
-        <div class="score">${score}%</div>
-        <p class="lede">${st.correct} of ${l.quiz.length} correct. ${verdict}</p>
-        ${prevBest != null && score > prevBest ? `<p class="pill pill--done">New best score</p>` : ""}
-        <div class="row">
-          <a class="btn btn--ghost" href="#/quiz/${esc(id)}?again=${Date.now()}">Retake quiz</a>
-          ${nextId ? `<a class="btn" href="#/lesson/${esc(nextId)}">Next lesson</a>` : `<a class="btn" href="#/">Back to course</a>`}
-        </div>
-        <p class="small muted" style="margin-top:16px"><a href="#/module/${esc(m.id)}">Back to ${esc(m.title)}</a></p>
-      </section>
-    `, `Result: ${l.title}`);
-  };
+        <p class="eyebrow">Daily review</p>
+        <h1>${s.deck ? "All caught up" : "Nothing to review yet"}</h1>
+        <p class="lede">${s.deck ? `Your next review is ${esc(niceDate(s.next))}.` : "Finish a lesson quiz and its questions join your review deck."}</p>
+        <div class="row"><a class="btn" href="#/practice">Back to practice</a></div>
+      </section>`, "Daily review");
+  }
+  const ids = s.due.slice(0, REVIEW_SIZE);
+  const items = ids.map(questionById);
+  runQuestions({
+    items,
+    title: "Daily review",
+    exitHref: "#/practice", exitLabel: "Stop",
+    label: (i) => `Review ${i + 1} of ${items.length}`,
+    afterFeedback: (i) => {
+      const lessonId = ids[i].slice(0, ids[i].lastIndexOf(":"));
+      const l = course.lessons.get(lessonId);
+      return `<p class="small muted review-from">From <a href="#/lesson/${esc(lessonId)}/0">${esc(l.title)}</a></p>`;
+    },
+    onAnswer: (i, ok) => recordAnswer(ids[i], ok),
+    onFinish: (right) => {
+      const after = reviewStatus();
+      setView(`
+        <section class="card result">
+          <p class="eyebrow">Daily review</p>
+          <div class="score">${right}/${items.length}</div>
+          <p class="lede">${right === items.length ? "All correct. Those questions move further out." : "Missed ones come back tomorrow. Right answers wait longer each time."}</p>
+          <div class="row">
+            ${after.due.length ? `<a class="btn btn--ghost" href="#/review?more=${Date.now()}">${after.ready} more</a>` : ""}
+            <a class="btn" href="#/practice">Done</a>
+          </div>
+          <p class="small muted" style="margin-top:16px">${after.due.length ? `${after.due.length} more ${after.due.length === 1 ? "is" : "are"} due, but you've done today's set. Stopping here is fine.` : `Next review: ${esc(niceDate(after.next))}.`}</p>
+        </section>`, "Review done");
+    },
+  });
+}
 
-  render();
+/* ------------------------------------------------------------------ drills */
+
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+}
+
+function viewDrill(setId) {
+  const set = course.drills.find((d) => d.id === setId);
+  if (!set) return viewNotFound();
+  // Shuffle the answer options too, so the right answer isn't always in the same spot.
+  const items = shuffle(set.items).slice(0, set.perRun || 6).map((q) => {
+    if (q.type !== "mc" || q.fixedOrder) return q;
+    const order = shuffle(q.options.map((_, k) => k));
+    return { ...q, options: order.map((k) => q.options[k]), answer: order.indexOf(q.answer) };
+  });
+  runQuestions({
+    items,
+    title: set.title,
+    exitHref: "#/practice", exitLabel: "Stop",
+    label: (i) => `Round ${i + 1} of ${items.length}`,
+    onFinish: (right) => {
+      const score = Math.round((right / items.length) * 100);
+      const prevBest = drillStats(set.id)?.best ?? null;
+      recordDrill(set.id, score);
+      setView(`
+        <section class="card result">
+          <p class="eyebrow">${esc(set.title)}</p>
+          <div class="score">${right}/${items.length}</div>
+          <p class="lede">${score === 100 ? "Sharp eyes." : score >= 60 ? "Good reads." : "Reps make this easier. Each run mixes up new examples."}</p>
+          ${prevBest != null && score > prevBest ? `<p class="pill pill--done">New best</p>` : ""}
+          <div class="row">
+            <a class="btn btn--ghost" href="#/drill/${esc(set.id)}?again=${Date.now()}">Run again</a>
+            <a class="btn" href="#/practice">Done</a>
+          </div>
+        </section>`, `${set.title}: result`);
+    },
+  });
+}
+
+/* ------------------------------------------------------------------ missions */
+
+/** The mission to suggest now: from the most recently finished lesson whose mission isn't done. */
+function activeMissionId() {
+  const done = allLessonIds()
+    .filter((id) => isDone(id) && course.lessons.get(id).mission && !mission(id)?.doneAt)
+    .sort((a, b) => (lessonProgress(b).completedAt || "").localeCompare(lessonProgress(a).completedAt || ""));
+  return done[0] || null;
+}
+
+function missionCard(lessonId, { compact = false } = {}) {
+  const l = course.lessons.get(lessonId);
+  const ms = l?.mission;
+  if (!ms) return "";
+  const saved = mission(lessonId);
+  return `<section class="mission card${compact ? " mission--compact" : ""}">
+    <p class="eyebrow">${saved?.doneAt ? "Mission done ✓" : "Real-world mission"}</p>
+    <h3>${esc(ms.title)}</h3>
+    ${compact ? `<p class="small muted" style="margin:0 0 12px">${esc(ms.task.length > 120 ? ms.task.slice(0, 117).replace(/\s+\S*$/, "") + "…" : ms.task)}</p>` : `<p>${esc(ms.task)}</p>`}
+    <a class="btn btn--sm ${saved?.doneAt ? "btn--ghost" : ""}" href="#/mission/${esc(lessonId)}">${saved?.doneAt ? "See your note" : compact ? "Open mission" : "Log it when you've tried it"}</a>
+  </section>`;
+}
+
+function viewMission(lessonId) {
+  const l = course.lessons.get(lessonId);
+  if (!l?.mission) return viewNotFound();
+  const ms = l.mission;
+  const saved = mission(lessonId);
+  setView(`
+    <a class="backlink" href="#/missions">${backArrow} Missions</a>
+    <section class="card stack">
+      <p class="eyebrow">Real-world mission · ${esc(l.title)}</p>
+      <h1 style="margin:0">${esc(ms.title)}</h1>
+      <p class="lede" style="margin:0">${esc(ms.task)}</p>
+      <form class="form" data-form="mission">
+        <div class="field"><label for="note">${esc(ms.prompt)} <span class="muted">(optional)</span></label>
+        <textarea class="input textarea" id="note" maxlength="1000" rows="5" placeholder="A sentence or two is plenty.">${esc(saved?.note || "")}</textarea></div>
+        <label class="check"><input type="checkbox" name="done" ${saved?.doneAt ? "checked" : ""}> I tried this mission</label>
+        <button class="btn btn--block" type="submit">Save</button>
+      </form>
+      <p class="small muted" style="margin:0">Notes stay private to you. They save on this device and sync to your account if you're signed in.</p>
+    </section>
+  `, ms.title);
+  main.querySelector('[data-form="mission"]').addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveMission(lessonId, { done: e.target.done.checked, note: e.target.note.value.trim() });
+    toast(e.target.done.checked ? "Mission saved" : "Note saved");
+    location.hash = "#/missions";
+  });
+}
+
+function viewMissions() {
+  const unlocked = allLessonIds().filter((id) => isDone(id) && course.lessons.get(id).mission);
+  const locked = allLessonIds().filter((id) => !isDone(id) && course.lessons.get(id).mission).length;
+  const active = activeMissionId();
+  const doneIds = unlocked.filter((id) => mission(id)?.doneAt)
+    .sort((a, b) => mission(b).doneAt.localeCompare(mission(a).doneAt));
+  const open = unlocked.filter((id) => !mission(id)?.doneAt && id !== active);
+  const row = (id) => {
+    const l = course.lessons.get(id), s = mission(id);
+    return `<li><a class="lesson-item ${s?.doneAt ? "is-done" : ""}" href="#/mission/${esc(id)}">
+      <span class="lesson-num">${s?.doneAt ? "✓" : "○"}</span>
+      <span><h3>${esc(l.mission.title)}</h3>${s?.note ? `<p class="journal-note">“${esc(s.note)}”</p>` : `<p>${esc(l.title)}</p>`}</span>${chev}</a></li>`;
+  };
+  setView(`
+    <a class="backlink" href="#/practice">${backArrow} Practice</a>
+    <h1>Missions</h1>
+    <p class="lede">One small thing to try in real life after each lesson. Do them whenever they fit. There's no deadline.</p>
+    ${active ? `<div class="section-title"><h2>Up next</h2></div>${missionCard(active)}` : unlocked.length ? "" : `<div class="notice">Finish a lesson to unlock its mission.</div>`}
+    ${open.length ? `<div class="section-title" style="margin-top:22px"><h2>Also open</h2></div><ul class="lesson-list" style="margin-top:0">${open.map(row).join("")}</ul>` : ""}
+    ${doneIds.length ? `<div class="section-title" style="margin-top:22px"><h2>Your journal</h2><span class="muted small">${doneIds.length} done</span></div><ul class="lesson-list" style="margin-top:0">${doneIds.map(row).join("")}</ul>` : ""}
+    ${locked ? `<p class="coming-soon">${locked} more mission${locked === 1 ? "" : "s"} unlock as you finish lessons.</p>` : ""}
+  `, "Missions");
+}
+
+/* ------------------------------------------------------------------ practice hub */
+
+function reviewCardHtml(s) {
+  const sub = !s.deck ? "Finish a lesson quiz to start your review deck."
+    : s.ready ? `${s.ready} question${s.ready === 1 ? "" : "s"} · about ${Math.max(1, Math.round(s.ready * 0.4))} min`
+    : `All caught up. Next review ${esc(niceDate(s.next))}.`;
+  return `<a class="practice-card ${s.ready ? "is-ready" : ""}" href="#/review" style="--mod:var(--accent)">
+    <span class="module-icon">${icon("refresh")}</span>
+    <span><h3>Daily review</h3><p>${sub}</p></span>${chev}</a>`;
+}
+
+function viewPractice() {
+  const s = reviewStatus();
+  const drills = course.drills.map((d) => {
+    const st = drillStats(d.id);
+    return `<li><a class="practice-card" href="#/drill/${esc(d.id)}" style="--mod:${esc(d.color)}">
+      <span class="module-icon">${icon(d.icon)}</span>
+      <span><h3>${esc(d.title)}</h3><p>${esc(d.tagline)}</p>
+      <span class="module-meta"><span>${d.perRun} quick rounds</span><span>${st ? `best ${st.best}%` : "new"}</span></span></span>${chev}</a></li>`;
+  }).join("");
+  const unlocked = allLessonIds().filter((id) => isDone(id) && course.lessons.get(id).mission);
+  const doneCount = unlocked.filter((id) => mission(id)?.doneAt).length;
+  setView(`
+    <h1>Practice</h1>
+    <p class="lede">Short reps that make the lessons stick. A couple of minutes a day is plenty.</p>
+    <div class="section-title"><h2>Today</h2></div>
+    ${reviewCardHtml(s)}
+    <div class="section-title" style="margin-top:22px"><h2>Drills</h2></div>
+    <ul class="lesson-list" style="margin-top:0">${drills}</ul>
+    <div class="section-title" style="margin-top:22px"><h2>Real-world missions</h2></div>
+    <a class="practice-card" href="#/missions" style="--mod:var(--gold)">
+      <span class="module-icon">${icon("flag")}</span>
+      <span><h3>Missions &amp; journal</h3><p>${unlocked.length ? `${doneCount} of ${unlocked.length} unlocked missions done.` : "Finish a lesson to unlock its mission."}</p></span>${chev}</a>
+  `, "Practice");
 }
 
 /* ------------------------------------------------------------------ account */
@@ -395,6 +679,7 @@ function viewAccount() {
       <dl class="kv"><dt>Email</dt><dd>${esc(s.session.user.email)}</dd>
       <dt>Last sync</dt><dd>${s.lastSync ? esc(s.lastSync.toLocaleString()) : "Not yet"}</dd></dl>
       ${s.lastError ? `<div class="notice err">Sync problem: ${esc(s.lastError)}</div>` : ""}
+      ${s.itemsMissing ? `<div class="notice">Lesson progress syncs. Review, drill and mission data is saved on this device and will sync once the practice table is added in Supabase (see SETUP.md, step 3).</div>` : ""}
       <div class="row"><button class="btn btn--ghost btn--sm" data-act="sync">Sync now</button><button class="btn btn--quiet btn--sm" data-act="signout">Sign out</button></div>`;
   } else {
     inner = `<p>Sign in with your email to keep your progress in sync between your phone and computer. No password: we email you a sign-in link.</p>
@@ -504,7 +789,8 @@ function route() {
   const [path] = hash.split("?");
   const parts = path.split("/").filter(Boolean);
   document.querySelectorAll("[data-nav]").forEach((a) => a.removeAttribute("aria-current"));
-  const nav = parts[0] === "account" ? "account" : parts.length === 0 ? "home" : null;
+  const PRACTICE = ["practice", "review", "drill", "missions", "mission"];
+  const nav = parts[0] === "account" ? "account" : parts.length === 0 ? "home" : PRACTICE.includes(parts[0]) ? "practice" : null;
   if (nav) document.querySelector(`[data-nav="${nav}"]`)?.setAttribute("aria-current", "page");
 
   switch (parts[0]) {
@@ -512,6 +798,11 @@ function route() {
     case "module": return viewModule(parts[1]);
     case "lesson": return viewLesson(parts[1], parts[2] == null ? null : Number(parts[2]) || 0);
     case "quiz": return viewQuiz(parts[1], /(^|[?&])again=/.test(hash.split("?")[1] || ""));
+    case "practice": return viewPractice();
+    case "review": return viewReview();
+    case "drill": return viewDrill(parts[1]);
+    case "missions": return viewMissions();
+    case "mission": return viewMission(parts[1]);
     case "account": return viewAccount();
     case "credits": return viewCredits();
     default: return viewNotFound();
@@ -535,6 +826,8 @@ async function boot() {
       return r.json();
     })));
     lessons.forEach((l) => course.lessons.set(l.id, l));
+    const drills = await fetch("content/drills.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : { sets: [] }));
+    course.drills = drills.sets || [];
   } catch (err) {
     main.innerHTML = `<section class="card"><h1>Couldn't load the course</h1><p>${esc(err.message)}</p><p class="muted small">If you opened index.html directly from your computer, run a local web server instead (see README).</p></section>`;
     return;
@@ -544,7 +837,11 @@ async function boot() {
     updateSyncDot();
     if (location.hash.startsWith("#/account")) viewAccount();
   });
-  onProgress(() => { if (!location.hash || location.hash === "#/") viewHome(); });
+  seedFinishedLessons();
+  onProgress((evt) => {
+    if (evt.type === "merge") seedFinishedLessons();
+    if (!location.hash || location.hash === "#/") viewHome();
+  });
 
   window.addEventListener("hashchange", route);
   if (sync.urlHasAuthResult()) {

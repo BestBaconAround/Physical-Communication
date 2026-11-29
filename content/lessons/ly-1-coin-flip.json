@@ -51,6 +51,11 @@
     "Eye contact, fidgeting and looking up to the right don't reliably reveal lies.",
     "Nervous honest people can look guilty and calm liars can look honest, so beware false accusations."
   ],
+  "mission": {
+    "title": "Catch your gut",
+    "task": "The next time you think “they're lying” or “they're definitely honest,” pause and name what made you think so. Was it one of the myths, like eye contact or fidgeting? Or something you could actually check?",
+    "prompt": "What made you think it, and could you check it?"
+  },
   "video": {
     "id": "Hgr1Wv8mwh8",
     "title": "Talking to Strangers: what we should know about the people we don't know",

@@ -45,6 +45,11 @@
     "Open questions, unexpected questions and requests for checkable details make lies harder to keep up.",
     "Hold back what you know, let them tell their story, then compare it with the facts."
   ],
+  "mission": {
+    "title": "Ask one open question",
+    "task": "When you want the full story (a work update, a friend's weekend, a contractor's quote), ask one open question like “Walk me through what happened” and then stay quiet a little longer than feels comfortable.",
+    "prompt": "What did the open question and the silence get you?"
+  },
   "video": {
     "id": "oPnnROXJ6Zk",
     "title": "Renowned deception researcher Aldert Vrij on how to spot lies",

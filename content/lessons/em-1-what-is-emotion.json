@@ -45,6 +45,11 @@
     "Faces don't map neatly onto emotions. Read the whole person in context, and ask.",
     "Emotions are contagious. Your calm can steady others, and you can catch other people's moods."
   ],
+  "mission": {
+    "title": "Name it three times",
+    "task": "Three times today, pause and name what you're feeling in one or two precise words, not just “fine” or “stressed.” Notice what your body was doing at the same time.",
+    "prompt": "Which feelings did you name, and what was your body doing?"
+  },
   "video": {
     "id": "0gks6ceq4eQ",
     "title": "You aren't at the mercy of your emotions, your brain creates them",

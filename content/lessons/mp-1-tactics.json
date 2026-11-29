@@ -42,6 +42,11 @@
     "Know the names: love bombing, foot-in-the-door, false urgency, guilt-tripping, gaslighting, DARVO.",
     "Your best defense is time: slow down, check the facts and see how they handle a “no.”"
   ],
+  "mission": {
+    "title": "Pressure check",
+    "task": "The next time anyone pushes you to decide fast (a sale, a favor, an offer), say “Let me think about it and get back to you.” Notice how they react to the pause. Honest offers usually survive a day.",
+    "prompt": "How did they handle “let me think about it”?"
+  },
   "video": {
     "id": "cFdCzN7RYbw",
     "title": "Science of Persuasion",

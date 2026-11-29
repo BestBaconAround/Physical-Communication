@@ -17,7 +17,8 @@ A static site with no build step: plain HTML, CSS and JavaScript, deployed to Gi
 | `js/store.js` | Progress saved in the browser (works without an account) |
 | `js/sync.js`, `js/config.js` | Optional sign-in and progress sync with Supabase |
 | `content/course.json` | The list of modules and which lessons belong to each |
-| `content/lessons/*.json` | One file per lesson: cards, recap, optional video, quiz, sources |
+| `content/lessons/*.json` | One file per lesson: cards, recap, real-world mission, optional video, quiz, sources |
+| `content/drills.json` | Practice drills: "Name the cue" pictures and "Baseline spotting" timelines |
 | `img/illustrations/` | Original SVG illustrations |
 | `supabase/schema.sql` | Database table and security rules for progress sync |
 | `vendor/supabase.js` | supabase-js 2.118.0 (MIT), bundled so no CDN is needed |
@@ -54,6 +55,7 @@ Lesson format:
     }
   ],
   "takeaways": ["Three", "short", "points"],
+  "mission": { "title": "Short name", "task": "One small thing to try in real life", "prompt": "Journal question" },
   "video": { "id": "11-char YouTube id", "title": "…", "channel": "…", "speaker": "…", "duration": "15 min", "note": "Why it's worth watching" },
   "quiz": [
     { "type": "mc", "prompt": "…", "options": ["A", "B", "C"], "answer": 1, "explain": "…" },
@@ -69,6 +71,14 @@ Lesson format:
 - `answer` counts from 0. Any `mc` question can also show a picture with an `image` field.
 - `hotspot` values are percentages of the picture's width and height, measured from the top-left corner.
 - Photos must be free-licensed (Unsplash, Pexels or public domain). Put the credit on the figure and add an entry to `photos` in `content/course.json` so it appears on the credits page.
+
+## Practice
+
+- **Daily review** (`#/review`): every answered quiz question joins a spaced-review deck (Leitner boxes: 1, 3, 7, 14, 30, 60 days). A wrong answer comes back tomorrow. Each session is 5 questions; more are optional. Questions are identified as `<lessonId>:<index>`, so add new quiz questions at the end of a lesson rather than reordering.
+- **Drills** (`#/drill/<set>`): random rounds from `content/drills.json`. Items use the quiz format, plus a `baseline` type with `moments` (`t`, `topic`, `cues`) and the `answer` index of the moment that breaks the baseline. Multiple-choice options are shuffled unless `fixedOrder` is set.
+- **Missions** (`#/missions`): each lesson's mission unlocks when its quiz is done, with an optional private note.
+
+Review schedule, drill scores and mission notes sync through the `user_items` table in `supabase/schema.sql`.
 
 ## Content principles
 

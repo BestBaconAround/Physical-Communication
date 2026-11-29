@@ -1,0 +1,450 @@
+{
+  "sets": [
+    {
+      "id": "name-the-cue",
+      "title": "Name the cue",
+      "tagline": "Look at a picture, name what you see, and decide what it can and can't tell you.",
+      "icon": "eye",
+      "color": "#D9664A",
+      "perRun": 6,
+      "items": [
+        {
+          "id": "c-neck",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/neck-touch.svg",
+            "alt": "A seated man at a café table rubs the side of his neck with one hand."
+          },
+          "prompt": "He was chatting easily until you asked about his last job. Name the cue.",
+          "options": [
+            "A self-soothing touch",
+            "A power gesture",
+            "Mirroring",
+            "A barrier gesture"
+          ],
+          "answer": 0,
+          "explain": "Rubbing the neck is a common **self-soothing** touch. Self-touching tends to rise with stress. Because it started right after one question, it's a reason for a gentle follow-up, not proof of anything."
+        },
+        {
+          "id": "c-neck-read",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/neck-touch.svg",
+            "alt": "A seated man at a café table rubs the side of his neck with one hand."
+          },
+          "prompt": "Same man, same moment. What's the fairest read?",
+          "options": [
+            "He's lying about his job",
+            "That topic is uncomfortable for him, for reasons you don't know yet",
+            "He's bored and wants to leave",
+            "He has a sore neck, so ignore it completely"
+          ],
+          "answer": 1,
+          "explain": "Discomfort right after a topic tells you the topic matters to him. Maybe he was laid off, maybe he misses it. Stress is not the same as lying. (A sore neck is possible too, which is why you check his baseline.)"
+        },
+        {
+          "id": "c-feet",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/feet-door.svg",
+            "alt": "Two men talk near an exit door. The man in the coral shirt faces his friend with his head, but his feet point toward the door."
+          },
+          "prompt": "The man in coral says, “No rush, keep going!” Name the cue.",
+          "options": [
+            "Eye contact",
+            "Feet pointed toward the exit",
+            "A real smile",
+            "Leaning in"
+          ],
+          "answer": 1,
+          "explain": "His head faces his friend, but his **feet point at the exit**. Feet and torso often turn toward where we want to go. It's a hint, so offer an easy way out: “I'll let you go, let's finish this later.”"
+        },
+        {
+          "id": "c-feet-spot",
+          "type": "spot",
+          "image": {
+            "src": "img/illustrations/feet-door.svg",
+            "alt": "Two men talk near an exit door. The man in the coral shirt is on the left."
+          },
+          "prompt": "Tap the part of the man in coral that's pointing where he'd rather be.",
+          "hotspot": {
+            "x": 32,
+            "y": 78,
+            "w": 24,
+            "h": 18
+          },
+          "explain": "His feet. His face is polite, but both feet point toward the exit."
+        },
+        {
+          "id": "c-smile",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/smile-compare.svg",
+            "alt": "Two smiling faces side by side, labelled A and B. In B the eyes narrow and the cheeks lift."
+          },
+          "prompt": "Which face shows the marker of a felt (Duchenne) smile?",
+          "options": [
+            "A",
+            "B",
+            "Both equally",
+            "Neither"
+          ],
+          "answer": 1,
+          "explain": "**B.** The eyes narrow, the cheeks lift and crow's feet appear. A smiles with the mouth only. Keep in mind that some people can produce the eye crinkle on purpose, so it's one clue, not proof.",
+          "fixedOrder": true
+        },
+        {
+          "id": "c-smile-a",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/smile-compare.svg",
+            "alt": "Two smiling faces side by side, labelled A and B. In A only the mouth smiles."
+          },
+          "prompt": "Face A smiles with the mouth but not the eyes. What does that most likely mean?",
+          "options": [
+            "A polite, social smile",
+            "He's lying",
+            "He dislikes you",
+            "He's hiding anger"
+          ],
+          "answer": 0,
+          "explain": "Mouth-only smiles are everyday politeness: greeting a stranger, posing for a photo, being courteous. They aren't a sign of lying."
+        },
+        {
+          "id": "c-mirror",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/mirroring.svg",
+            "alt": "Two men at a meeting table lean in with the same posture."
+          },
+          "prompt": "Name the cue in this meeting.",
+          "options": [
+            "Mirroring",
+            "A standoff",
+            "Self-soothing",
+            "A closed formation"
+          ],
+          "answer": 0,
+          "explain": "They've fallen into the **same posture**. Mirroring tends to happen naturally when people feel in sync. Deliberate, obvious copying tends to get noticed and backfire."
+        },
+        {
+          "id": "c-cold",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/crossed-arms-cold.svg",
+            "alt": "A man in a beanie and scarf crosses his arms at a snowy bus stop. A thermometer reads minus three."
+          },
+          "prompt": "Which of the three rules does this picture teach?",
+          "options": [
+            "Baseline",
+            "Clusters",
+            "Context",
+            "None. Crossed arms mean defensive"
+          ],
+          "answer": 2,
+          "explain": "**Context.** It's −3°C. Check the obvious explanations (cold, seating, tiredness) before you read emotion into a cue."
+        },
+        {
+          "id": "c-baseline",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/baseline-chart.svg",
+            "alt": "Line chart of a man's fidgeting. It stays in his normal range, then briefly spikes."
+          },
+          "prompt": "He fidgets the whole conversation. Why is only the spike worth noticing?",
+          "options": [
+            "Fidgeting means lying",
+            "It's a change from his normal",
+            "Spikes are always guilt",
+            "It isn't worth noticing either"
+          ],
+          "answer": 1,
+          "explain": "His normal is already fidgety. The spike is a **change from baseline**, so it's worth noticing what was said just before, and maybe asking about it."
+        },
+        {
+          "id": "c-group",
+          "type": "spot",
+          "image": {
+            "src": "img/illustrations/group-join.svg",
+            "alt": "Top-down view of a party. Five people stand in a horseshoe with a gap facing you. Two people stand close together facing each other."
+          },
+          "prompt": "Tap the conversation you could join without intruding.",
+          "hotspot": {
+            "x": 24,
+            "y": 8,
+            "w": 40,
+            "h": 74
+          },
+          "explain": "The horseshoe. Its open side faces you, which is an invitation to step into the gap. The close pair on the right is a private conversation."
+        },
+        {
+          "id": "c-pair",
+          "type": "mc",
+          "image": {
+            "src": "img/illustrations/group-join.svg",
+            "alt": "Top-down view of a party. A horseshoe group on the left, and two people standing close and facing each other on the right."
+          },
+          "prompt": "Name the formation of the two people on the right.",
+          "options": [
+            "An open group",
+            "A closed pair",
+            "A queue",
+            "A huddle waiting for you"
+          ],
+          "answer": 1,
+          "explain": "Standing close and facing each other makes a **closed pair**. It usually means a private conversation. Catch them later."
+        },
+        {
+          "id": "c-handshake",
+          "type": "mc",
+          "image": {
+            "src": "https://images.unsplash.com/photo-1758518730384-be3d205838e8?auto=format&fit=crop&w=1000&h=625&q=75",
+            "alt": "Two businessmen smile and shake hands across a table.",
+            "credit": "Photo: Vitaly Gariev / Unsplash",
+            "creditUrl": "https://unsplash.com/photos/two-professionals-shaking-hands-across-a-table-jEpZNyFSQwQ",
+            "license": "Unsplash License"
+          },
+          "prompt": "Both men smile and shake hands. How much does this tell you about whether they trust each other?",
+          "options": [
+            "A lot. Smiles mean trust",
+            "Very little. It's one moment, with no baseline or context",
+            "They don't trust each other",
+            "The firmer grip wins the deal"
+          ],
+          "answer": 1,
+          "explain": "A single posed moment has no **baseline** and little **context**. Handshakes and social smiles are routine. Trust shows up in kept promises over time."
+        },
+        {
+          "id": "c-glasses",
+          "type": "mc",
+          "image": {
+            "src": "https://images.unsplash.com/photo-1767022352289-ad0edd2c357e?auto=format&fit=crop&w=1000&h=625&q=75",
+            "alt": "Close-up of a woman in large glasses looking straight at the camera.",
+            "credit": "Photo: Brooke Balentine / Unsplash",
+            "creditUrl": "https://unsplash.com/photos/close-up-of-a-woman-wearing-large-glasses-Ieyi9hGuuC8",
+            "license": "Unsplash License"
+          },
+          "prompt": "She holds steady eye contact while answering you. What does that tell you about her honesty?",
+          "options": [
+            "She's honest",
+            "She's lying and overcompensating",
+            "Nothing reliable on its own",
+            "She's trying to dominate you"
+          ],
+          "answer": 2,
+          "explain": "Eye contact is one of the most studied cues, and it doesn't reliably separate liars from truth-tellers either way. Questions and checkable details do far better."
+        },
+        {
+          "id": "c-charm",
+          "type": "mc",
+          "image": {
+            "src": "https://images.unsplash.com/photo-1580411402629-e0cdf76f3d3b?auto=format&fit=crop&w=1000&h=625&q=75",
+            "alt": "A smiling man in a pinstripe suit and tie.",
+            "credit": "Photo: Gregory Gill / Unsplash",
+            "creditUrl": "https://unsplash.com/photos/man-in-black-and-white-pinstripe-suit-jacket-smiling-4Bf5LNEPqZ0",
+            "license": "Unsplash License"
+          },
+          "prompt": "A new contact is very charming from the first minute. What's the sensible read?",
+          "options": [
+            "Charm is a red flag. Keep away",
+            "Enjoy it, and judge him by how he acts over time",
+            "Charming people are always trustworthy",
+            "Test him by being rude"
+          ],
+          "answer": 1,
+          "explain": "Charm alone means nothing either way. Watch patterns: does he keep his word, take blame, and treat people who can't help him well?"
+        }
+      ]
+    },
+    {
+      "id": "baseline",
+      "title": "Baseline spotting",
+      "tagline": "Learn someone's normal from a short description, then find the moment that breaks it.",
+      "icon": "search",
+      "color": "#23877B",
+      "perRun": 4,
+      "items": [
+        {
+          "id": "b-marcus",
+          "type": "baseline",
+          "setup": "**Marcus**, a coworker, at lunch. During small talk he talks fast, waves his hands a lot and bounces his leg.",
+          "prompt": "Which moment is a real change from his baseline?",
+          "moments": [
+            {
+              "t": "0:30",
+              "topic": "Weekend plans",
+              "cues": "Fast talk, big hand gestures, leg bouncing"
+            },
+            {
+              "t": "2:00",
+              "topic": "A new TV show",
+              "cues": "Laughs, leg bouncing, talks over you a little"
+            },
+            {
+              "t": "4:10",
+              "topic": "You ask how the client deal went",
+              "cues": "Goes still, hands in lap, short answer: “Fine.”"
+            },
+            {
+              "t": "6:00",
+              "topic": "Plans for the holidays",
+              "cues": "Fast talk, waving hands again"
+            }
+          ],
+          "answer": 2,
+          "explain": "For Marcus, bouncing and waving is **normal**. The change is the opposite: he **goes still**, hides his hands and gives a short answer, right after one topic. That's a cluster worth a curious, low-pressure question later. It doesn't tell you why."
+        },
+        {
+          "id": "b-priya",
+          "type": "baseline",
+          "setup": "**Priya**, on a second date. She's calm and quiet, keeps steady eye contact and speaks slowly.",
+          "prompt": "Which moment stands out from her baseline?",
+          "moments": [
+            {
+              "t": "0:45",
+              "topic": "Her job",
+              "cues": "Calm, slow speech, steady eye contact"
+            },
+            {
+              "t": "3:00",
+              "topic": "Your favorite restaurants",
+              "cues": "Smiles, still calm, asks a follow-up"
+            },
+            {
+              "t": "5:20",
+              "topic": "Weekend plans",
+              "cues": "Calm, leans in, laughs at your story"
+            },
+            {
+              "t": "7:00",
+              "topic": "You mention your ex",
+              "cues": "Smile drops, leans back, glances at her drink, changes the subject"
+            }
+          ],
+          "answer": 3,
+          "explain": "Four cues shift together right after one topic: smile, posture, gaze and the subject change. That's a **cluster**. A good move is to drop the ex topic and maybe check in: “Too much first-date talk?”"
+        },
+        {
+          "id": "b-sam",
+          "type": "baseline",
+          "setup": "**Sam**, a used-car seller, relaxed and joking. He leans on the car and talks with easy, open gestures.",
+          "prompt": "Which moment is worth a closer look?",
+          "moments": [
+            {
+              "t": "1:00",
+              "topic": "Mileage",
+              "cues": "Relaxed, joking, open hands"
+            },
+            {
+              "t": "2:30",
+              "topic": "Fuel economy",
+              "cues": "Relaxed, leans on the car"
+            },
+            {
+              "t": "3:40",
+              "topic": "Price",
+              "cues": "Firm voice, arms crossed, holds your gaze"
+            },
+            {
+              "t": "5:00",
+              "topic": "Has it ever been in an accident?",
+              "cues": "Stops leaning, rubs his neck, voice tightens, “Clean as a whistle.”"
+            }
+          ],
+          "answer": 3,
+          "explain": "The accident question gets a **cluster** of changes. Price talk getting firm is normal for a negotiation (context). Your move isn't to accuse him. It's to **verify**: ask for the vehicle history report and get an independent inspection."
+        },
+        {
+          "id": "b-jo",
+          "type": "baseline",
+          "setup": "**Jo**, a nervous new hire in her first one-on-one with you. She fidgets with her pen, blinks a lot and avoids eye contact the whole time.",
+          "prompt": "Which moment is the most meaningful change?",
+          "moments": [
+            {
+              "t": "0:20",
+              "topic": "How her first week went",
+              "cues": "Fidgets with pen, looks down, quick answers"
+            },
+            {
+              "t": "2:00",
+              "topic": "Training so far",
+              "cues": "Fidgets, blinks a lot, avoids eye contact"
+            },
+            {
+              "t": "4:00",
+              "topic": "You ask what she enjoys outside work",
+              "cues": "Puts the pen down, looks up, smiles, talks for a full minute"
+            },
+            {
+              "t": "6:30",
+              "topic": "Next week's deadlines",
+              "cues": "Fidgets with pen, looks down"
+            }
+          ],
+          "answer": 2,
+          "explain": "Her baseline is nervous, so fidgeting means little. The change is toward **comfort**: she relaxes and opens up. Changes go both ways, and noticing what puts someone at ease is just as useful as noticing stress."
+        },
+        {
+          "id": "b-dev",
+          "type": "baseline",
+          "setup": "**Dev**, a friend, telling you about his trip. He's animated, smiling, and gestures a lot the whole time.",
+          "prompt": "Two moments look different. Which one is worth a gentle question?",
+          "moments": [
+            {
+              "t": "1:00",
+              "topic": "The flights",
+              "cues": "Animated, smiling, big gestures"
+            },
+            {
+              "t": "2:30",
+              "topic": "The second week, with his girlfriend",
+              "cues": "Smile fades, gestures stop, gets vague: “It was fine,” then skips ahead"
+            },
+            {
+              "t": "4:00",
+              "topic": "Still the trip",
+              "cues": "Stops mid-sentence, frowns at his phone. It just buzzed loudly."
+            },
+            {
+              "t": "5:30",
+              "topic": "The food",
+              "cues": "Animated and laughing again"
+            }
+          ],
+          "answer": 1,
+          "explain": "Both moments break his pattern, but the one at 4:00 has an **obvious outside cause**: his phone buzzed. Context explains it. The change at 2:30 has no outside cause and comes right after one topic, so it's the one worth a gentle, no-pressure question later, like “How was the rest of the trip with her?”"
+        },
+        {
+          "id": "b-ava",
+          "type": "baseline",
+          "setup": "**Ava**, a colleague in a meeting. She usually leans back, arms crossed, and speaks in a flat, even tone.",
+          "prompt": "Which moment is the change worth noticing?",
+          "moments": [
+            {
+              "t": "0:30",
+              "topic": "Budget update",
+              "cues": "Leans back, arms crossed, flat tone"
+            },
+            {
+              "t": "3:00",
+              "topic": "Your proposal to merge teams",
+              "cues": "Uncrosses arms, leans forward, faster speech, asks three questions"
+            },
+            {
+              "t": "6:00",
+              "topic": "Team schedule",
+              "cues": "Arms crossed, nods, flat tone"
+            },
+            {
+              "t": "9:00",
+              "topic": "Next steps",
+              "cues": "Leans back, arms crossed"
+            }
+          ],
+          "answer": 1,
+          "explain": "Crossed arms are just how Ava sits. The **change** is her leaning in and speeding up when your proposal comes up. That shows engagement. Whether it's excitement or concern, follow up with her after the meeting."
+        }
+      ]
+    }
+  ]
+}
