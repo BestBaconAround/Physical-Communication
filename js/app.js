@@ -405,7 +405,8 @@ function viewAccount() {
         <button class="btn btn--block" type="submit">Email me a sign-in link</button>
       </form>
       <form class="form" data-form="code" hidden>
-        <div class="notice ok">Check your inbox. Tap the link in the email on this device, or type the 6-digit code if the email shows one.</div>
+        <div class="notice ok">Check your inbox. Open the link <strong>on this device, in this same browser</strong>. You stay signed in only in the browser that opens the link.</div>
+        <p class="small muted" style="margin:0">On iPhone, if your mail app opens the link in its own built-in browser, you'll be signed in there and not in Safari. Long-press the link and choose <strong>Open in Safari</strong>. The home-screen app keeps its own sign-in separate from Safari, and email links open in Safari, so use the site in Safari to stay signed in.</p>
         <div class="field"><label for="code">6-digit code (optional)</label>
         <input class="input" id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></div>
         <button class="btn btn--block" type="submit">Sign in with code</button>
