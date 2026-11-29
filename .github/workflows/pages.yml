@@ -21,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check content files are valid JSON
         run: |
           for f in content/course.json content/lessons/*.json manifest.webmanifest; do
@@ -32,8 +32,8 @@ jobs:
           mkdir _site
           cp -r index.html .nojekyll robots.txt manifest.webmanifest css js content img icons vendor _site/
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
